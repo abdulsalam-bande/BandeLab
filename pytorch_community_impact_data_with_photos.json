@@ -2,7 +2,7 @@
   "page": {
     "title": "PyTorch Ambassador Community Activities",
     "subtitle": "Completed and upcoming PyTorch community workshops, webinars, and hackathons",
-    "last_updated": "2026-08-18"
+    "last_updated": "2026-09-11"
   },
   "events": [
     {
@@ -62,19 +62,19 @@
       "id": "event-005",
       "title": "Getting Started with AI Research Using PyTorch",
       "date": "2026-09-10",
-      "status": "scheduled",
+      "status": "completed",
       "format": "In person",
       "location": "Sokoto Polytechnic, Sokoto, Nigeria",
       "host_organization": "Sokoto Polytechnic",
-      "attendance_count": null,
-      "participation_impact": "Scheduled beginner-friendly session introducing students to using PyTorch for simple AI research experiments, including preparing data, training models, evaluating results, and interpreting basic findings.",
+      "attendance_count": 40,
+      "participation_impact": "Around 40 students participated in a beginner-friendly session on using PyTorch for AI research, covering data preparation, model training, evaluation, and interpreting results.",
       "photos_dir": "event_photos/ai-research-with-pytorch-sokoto-polytechnic",
       "links": {}
     },
     {
       "id": "event-006",
       "title": "Build Your First AI Application with PyTorch",
-      "date": "2026-09-14",
+      "date": "2026-09-27",
       "status": "scheduled",
       "format": "In person",
       "location": "Nigeria",
@@ -87,7 +87,7 @@
     {
       "id": "event-007",
       "title": "From Tensors to Neural Networks with PyTorch",
-      "date": "2026-09-20",
+      "date": "2026-09-15",
       "status": "scheduled",
       "format": "In person",
       "location": "Usmanu Danfodiyo University, Sokoto, Nigeria",
@@ -98,17 +98,17 @@
       "links": {}
     },
     {
-  "id": "event-008",
-  "title": "From Research Question to PyTorch Experiment",
-  "date": "2026-09-01",
-  "status": "completed",
-  "format": "In person",
-  "location": "Sokoto State University, Sokoto, Nigeria",
-  "host_organization": "Sokoto State University",
-  "attendance_count": null,
-  "participation_impact": "Completed research-oriented session showing students how to turn a research question into a reproducible PyTorch experiment, including dataset preparation, model training, evaluation, and reporting results.",
-  "photos_dir": "event_photos/research-question-to-pytorch-experiment-ssu",
-  "links": {}
+      "id": "event-008",
+      "title": "From Research Question to PyTorch Experiment",
+      "date": "2026-09-01",
+      "status": "completed",
+      "format": "In person",
+      "location": "Sokoto State University, Sokoto, Nigeria",
+      "host_organization": "Sokoto State University",
+      "attendance_count": 35,
+      "participation_impact": "Around 35 students participated in a research-oriented session on turning a research question into a reproducible PyTorch experiment, including dataset preparation, model training, evaluation, and reporting results.",
+      "photos_dir": "event_photos/research-question-to-pytorch-experiment-ssu",
+      "links": {}
     }
   ]
 }
