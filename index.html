@@ -429,6 +429,8 @@
       object-fit: cover;
     }
 
+    #pytorch2026-gallery .mySlides img { object-fit: contain; }
+
     /* ---------- Slideshow: original conference gallery ---------- */
     .slideshow-container {
       position: relative;
@@ -602,6 +604,8 @@
 
     .evidence-arrow.prev { left: .8rem; }
     .evidence-arrow.next { right: .8rem; }
+
+    .evidence-gallery > [hidden] { display: none; }
 
     .evidence-gallery-footer {
       display: flex;
@@ -893,14 +897,33 @@
   </section>
 
   <section id="conferences" class="card-wide conferences-card">
-    <h2>Conferences <span class="status" title="These are attendance only; no talk delivered">Attended</span></h2>
+    <h2>Conferences</h2>
 
     <div class="conf-section">
+      <div class="conf-row">
+        <div class="conf-info">
+          <h3 style="margin:.2rem 0 .4rem;">PyTorch Conference North America 2026</h3>
+          <div style="margin-bottom:.4rem; color:#555;">Poster presenter — Oct 20–21, 2026 — San Jose, California</div>
+          <ul style="margin-top:.6rem;">
+            <li>Presented <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1295116" target="_blank" rel="noopener"><em>ERRC: Entropy-Reinvested Residual Correction for Tensor-Parallel LLM Communication</em></a>.</li>
+            <li>Received the <a href="https://pytorch.org/blog/2026-pytorch-foundation-contributor-awards/" target="_blank" rel="noopener">2026 PyTorch Foundation Contributor Award</a> in the Knowledge Enhancer category.</li>
+          </ul>
+        </div>
+
+        <aside class="conf-gallery">
+          <div class="slideshow-container" id="pytorch2026-gallery" data-folder="PyTorch2026"></div>
+          <div class="dots" id="pytorch2026-dots" aria-label="Gallery pagination"></div>
+        </aside>
+      </div>
+
+      <hr class="conf-divider"/>
+
       <div class="conf-row">
         <div class="conf-info">
           <h3 style="margin:.2rem 0 .4rem;">PyTorch Conference 2025 (Linux Foundation)</h3>
           <div style="margin-bottom:.4rem; color:#555;">Attended — Oct 22–23, 2025 — San Francisco</div>
           <ul style="margin-top:.6rem;">
+            <li>Nominated for the <a href="https://pytorch.org/contributor-awards/" target="_blank" rel="noopener">2025 PyTorch Contributor Award</a> in recognition of contributions to the PyTorch community.</li>
             <li>Topics covered: Reinforcement learning, LLM inference, model optimization, distributed training, quantization, edge deployment, open-source governance, and the future of AI infrastructure.</li>
             <li>Community: ecosystem maintainers, ambassadors, researchers, and industry practitioners.</li>
           </ul>
@@ -1086,14 +1109,11 @@ const sorted = [...events].sort((a, b) => {
   const dateA = String(a.date || "");
   const dateB = String(b.date || "");
 
-  // Upcoming activities: nearest date first
-  if (a.status === "ongoing" ||
-      a.status === "scheduled" ||
-      a.status === "proposed") {
+  // Ongoing and proposed activities are ordered earliest first.
+  if (a.status === "ongoing" || a.status === "proposed") {
     return dateA.localeCompare(dateB);
   }
 
-  // Completed activities: newest first
   return dateB.localeCompare(dateA);
 });
 
@@ -1117,7 +1137,8 @@ const sorted = [...events].sort((a, b) => {
         const pageEvents = sorted.slice(start, start + pageSize);
 
         body.innerHTML = pageEvents.map(event => {
-          const location = [event.location, event.format]
+          const country = String(event.location ?? "").split(",").pop().trim();
+          const location = [country, event.format]
             .filter(Boolean)
             .map(activityEscapeHtml)
             .join("<br>");
@@ -1146,14 +1167,15 @@ const sorted = [...events].sort((a, b) => {
               <td class="participation-impact-cell">
                 <div>${activityEscapeHtml(participationImpact)}</div>
 
-                ${event.status === "completed" && event.photos_dir ? `
+                ${event.flyer_url || (event.status === "completed" && event.photos_dir) ? `
                   <button
                     type="button"
                     class="evidence-button"
                     data-title="${activityEscapeHtml(event.title || "Event photos")}"
-                    data-photos-dir="${activityEscapeHtml(event.photos_dir)}"
+                    data-photos-dir="${activityEscapeHtml(event.photos_dir || "")}"
+                    data-flyer-url="${activityEscapeHtml(event.flyer_url || "")}"
                   >
-                    Photos
+                    ${event.flyer_url ? "Flyer" : "Photos"}
                   </button>
                 ` : ""}
 
@@ -1229,6 +1251,7 @@ const sorted = [...events].sort((a, b) => {
 
   let evidenceFiles = [];
   let evidenceIndex = 0;
+  let evidenceRequest = null;
   let touchStartX = 0;
 
   function setEvidenceMessage(message) {
@@ -1241,15 +1264,21 @@ const sorted = [...events].sort((a, b) => {
     evidenceCounter.textContent = "";
   }
 
-  async function openEvidenceGallery(title, folder) {
+  async function openEvidenceGallery(title, folder, flyerUrl) {
     evidenceTitle.textContent = title || "Event photos";
     evidenceModal.classList.add("open");
     document.body.classList.add("modal-open");
 
     setEvidenceMessage("Loading photos…");
 
-    evidenceFiles = await getNumberedEventImages(folder);
+    const request = flyerUrl
+      ? Promise.resolve([{ name: "Flyer", url: flyerUrl }])
+      : getNumberedEventImages(folder);
+    evidenceRequest = request;
+    const files = await request;
+    if (evidenceRequest !== request) return;
 
+    evidenceFiles = files;
     if (!evidenceFiles.length) {
       setEvidenceMessage(
         `No numbered photos were found in: ${folder}. Rename your photos as 1.jpg, 2.jpg, 3.jpg, etc.`
@@ -1307,6 +1336,7 @@ const sorted = [...events].sort((a, b) => {
   }
 
   function closeEvidenceGallery() {
+    evidenceRequest = null;
     evidenceModal.classList.remove("open");
     document.body.classList.remove("modal-open");
     evidenceImage.removeAttribute("src");
@@ -1322,7 +1352,8 @@ const sorted = [...events].sort((a, b) => {
 
     openEvidenceGallery(
       button.dataset.title,
-      button.dataset.photosDir
+      button.dataset.photosDir,
+      button.dataset.flyerUrl
     );
   });
 
@@ -1501,6 +1532,13 @@ const sorted = [...events].sort((a, b) => {
       }
     }
   }
+
+  buildGallery({
+    containerId: "pytorch2026-gallery",
+    dotsId: "pytorch2026-dots",
+    folder: "PyTorch2026",
+    altPrefix: "PyTorch Conference North America 2026"
+  });
 
   buildGallery({
     containerId: "pytorch2025-gallery",
