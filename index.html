@@ -399,10 +399,54 @@
     }
 
     /* ---------- Conferences ---------- */
-    .conf-divider {
-      border: none;
-      border-top: 2px dashed #2f2d2b;
-      margin: 1.4rem 0;
+    .conf-entry + .conf-entry { border-top: 1px solid #d7cec5; }
+
+    .conf-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: .8rem .55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .conf-summary::-webkit-details-marker { display: none; }
+    .conf-summary:hover { background: #eee8e0; }
+    .conf-summary:focus-visible {
+      outline: 2px solid #2f2d2b;
+      outline-offset: -2px;
+    }
+
+    .conf-summary::after {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      margin: 0 .35rem .25rem 0;
+      transform: rotate(45deg);
+    }
+
+    .conf-entry[open] > .conf-summary::after {
+      margin-bottom: -.25rem;
+      transform: rotate(225deg);
+    }
+
+    .conf-summary h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .conf-meta {
+      display: block;
+      margin-top: .25rem;
+      color: #555;
+      font-size: .88rem;
+      font-weight: 400;
+      line-height: 1.5;
     }
 
     .conf-row {
@@ -410,12 +454,15 @@
       gap: 1.5rem;
       align-items: flex-start;
       flex-wrap: wrap;
+      padding: .3rem .55rem 1.25rem;
     }
 
     .conf-info {
       flex: 1 1 360px;
-      min-width: 280px;
+      min-width: 0;
     }
+
+    .conf-info > :first-child { margin-top: 0; }
 
     .conf-gallery {
       flex: 0 0 480px;
@@ -698,8 +745,12 @@
         object-fit: cover;
       }
 
-      .conf-row { flex-direction: column; }
+      .conf-row {
+        flex-direction: column;
+        gap: .8rem;
+      }
 
+      .conf-info,
       .conf-gallery {
         max-width: 100%;
         flex: 1 1 auto;
@@ -809,7 +860,7 @@
         </div>
 
         <p>
-          I’m a machine-learning researcher with 6+ years of experience across academia and industry. I’ve worked in
+          I’m a machine learning researcher with 6+ years of experience across academia and industry. I’ve worked in
           multiple domains, especially Natural Language Processing and Computer Vision.
           My master’s focused on applying machine learning to design prospective molecules for new drugs.
           At work, I work as both a full-stack developer and an ML engineer. I build systems that classify large,
@@ -833,7 +884,7 @@
   <section id="pytorch-activities" class="activities-section">
     <h2>PyTorch Ambassador Community Activities</h2>
 
-    <div class="activity-legend" aria-label="Activity status legend">
+    <div class="activity-legend" aria-label="Activity statuses">
       <span class="status completed">Completed</span>
       <span class="status scheduled">Scheduled</span>
       <span class="status proposed">Proposed</span>
@@ -841,9 +892,8 @@
     </div>
 
     <p class="activity-context">
-      These activities help close access gaps in Nigeria by bringing practical PyTorch education,
-      mentorship, and project-based learning to students and developers who may have limited exposure
-      to advanced AI training and global open-source communities.
+      I run PyTorch workshops and mentor students and developers in Nigeria.
+      Some workshops introduce basics like tensors. In others, participants use PyTorch to build an app.
     </p>
 
     <div id="activity-loading" class="activity-loading">Loading activities…</div>
@@ -864,7 +914,7 @@
         </table>
       </div>
 
-      <div id="activity-pagination" class="activity-pagination" aria-label="Activity table pagination"></div>
+      <div id="activity-pagination" class="activity-pagination" aria-label="Activity pages"></div>
       <p id="activities-last-updated" class="activity-muted"></p>
     </div>
   </section>
@@ -873,23 +923,23 @@
     <h2>Publications & Presentations</h2>
     <ul>
       <li>
-        <strong>Journal of Molecular Informatics (2024)</strong> —
-        <em><a href="https://pubmed.ncbi.nlm.nih.gov/38850231/" target="_blank" rel="noopener">Accelerating Molecular Docking Using Machine Learning Methods</a></em>
+        <strong>Molecular Informatics (2024)</strong> ·
+        <em><a href="https://pubmed.ncbi.nlm.nih.gov/38850231/" target="_blank" rel="noopener">Accelerating Molecular Docking using Machine Learning Methods</a></em>
         <span class="status published">Published</span>
         <div style="font-size:.95rem;color:#555;margin-top:.2rem;">
-          Also presented earlier at <strong>InSyB 2021 (Istanbul)</strong>.
+          I presented this work at InSyB 2021 in Istanbul.
         </div>
       </li>
 
       <li>
-        <strong>BioClina 2024 – International Conference on Biological & Clinical Studies (Istanbul, Oct 9–10, 2024)</strong> —
+        <strong>BioClina 2024 (International Conference on Biological &amp; Clinical Studies, Istanbul, Oct 9–10, 2024)</strong> ·
         <em>Exploiting Cross-Domain Knowledge of Large Language Models for Robust Healthcare Applications</em>
         <span class="status preprint">Preprint</span>
         <a class="status award" href="https://drive.google.com/file/d/1Qo3CcmP6s314yBG5kFMmopxVgDdzrjxn/view" target="_blank" rel="noopener">Best Paper Presenter</a>
       </li>
 
       <li>
-        <strong>ICHSM 2024 – 7th International Conference on Healthcare Service Management (Istanbul – Online)</strong> —
+        <strong>ICHSM 2024 (7th International Conference on Healthcare Service Management, Istanbul, online)</strong> ·
         <em>Leveraging Large Language Models to Bridge Healthcare Gaps in Underdeveloped Countries</em>
         <span class="status preprint">Preprint</span>
       </li>
@@ -900,63 +950,84 @@
     <h2>Conferences</h2>
 
     <div class="conf-section">
-      <div class="conf-row">
-        <div class="conf-info">
-          <h3 style="margin:.2rem 0 .4rem;">PyTorch Conference North America 2026</h3>
-          <div style="margin-bottom:.4rem; color:#555;">Poster presenter — Oct 20–21, 2026 — San Jose, California</div>
-          <ul style="margin-top:.6rem;">
-            <li>Presented <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1295116" target="_blank" rel="noopener"><em>ERRC: Entropy-Reinvested Residual Correction for Tensor-Parallel LLM Communication</em></a>.</li>
-            <li>Received the <a href="https://pytorch.org/blog/2026-pytorch-foundation-contributor-awards/" target="_blank" rel="noopener">2026 PyTorch Foundation Contributor Award</a> in the Knowledge Enhancer category.</li>
-          </ul>
+      <details class="conf-entry" name="conference-archive" open>
+        <summary class="conf-summary">
+          <h3>
+            <span class="conf-title">PyTorch Conference North America 2026</span>
+            <span class="conf-meta">Oct 20–21, 2026 · San Jose, California · Poster presenter</span>
+          </h3>
+        </summary>
+        <div class="conf-row">
+          <div class="conf-info">
+            <ul>
+              <li>
+                I presented <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1295116" target="_blank" rel="noopener"><em>ERRC: Entropy-Reinvested Residual Correction for Tensor-Parallel LLM Communication</em></a>.
+                The idea was to help devices exchange less data while working together to run a large language model.
+              </li>
+              <li>I received the <a href="https://pytorch.org/blog/2026-pytorch-foundation-contributor-awards/" target="_blank" rel="noopener">2026 PyTorch Foundation Contributor Award</a> in the Knowledge Enhancer category.</li>
+            </ul>
+          </div>
+
+          <aside class="conf-gallery">
+            <div class="slideshow-container" id="pytorch2026-gallery" data-folder="PyTorch2026"></div>
+            <div class="dots" id="pytorch2026-dots" aria-label="Choose a photo"></div>
+          </aside>
         </div>
+      </details>
 
-        <aside class="conf-gallery">
-          <div class="slideshow-container" id="pytorch2026-gallery" data-folder="PyTorch2026"></div>
-          <div class="dots" id="pytorch2026-dots" aria-label="Gallery pagination"></div>
-        </aside>
-      </div>
+      <details class="conf-entry" name="conference-archive">
+        <summary class="conf-summary">
+          <h3>
+            <span class="conf-title">PyTorch Conference 2025 (Linux Foundation)</span>
+            <span class="conf-meta">Oct 22–23, 2025 · San Francisco · Attended</span>
+          </h3>
+        </summary>
+        <div class="conf-row">
+          <div class="conf-info">
+            <ul>
+              <li>I was nominated for the <a href="https://pytorch.org/contributor-awards/" target="_blank" rel="noopener">2025 PyTorch Contributor Award</a>.</li>
+              <li>
+                The program covered reinforcement learning, LLM inference, model optimization, and distributed training.
+                Sessions also looked at quantization, deploying models on edge devices, open-source governance, and where AI infrastructure is headed.
+              </li>
+              <li>Attendees included project maintainers, ambassadors, researchers, and people working in industry.</li>
+            </ul>
+          </div>
 
-      <hr class="conf-divider"/>
-
-      <div class="conf-row">
-        <div class="conf-info">
-          <h3 style="margin:.2rem 0 .4rem;">PyTorch Conference 2025 (Linux Foundation)</h3>
-          <div style="margin-bottom:.4rem; color:#555;">Attended — Oct 22–23, 2025 — San Francisco</div>
-          <ul style="margin-top:.6rem;">
-            <li>Nominated for the <a href="https://pytorch.org/contributor-awards/" target="_blank" rel="noopener">2025 PyTorch Contributor Award</a> in recognition of contributions to the PyTorch community.</li>
-            <li>Topics covered: Reinforcement learning, LLM inference, model optimization, distributed training, quantization, edge deployment, open-source governance, and the future of AI infrastructure.</li>
-            <li>Community: ecosystem maintainers, ambassadors, researchers, and industry practitioners.</li>
-          </ul>
+          <aside class="conf-gallery">
+            <div class="slideshow-container" id="pytorch2025-gallery" data-folder="PyTorch2025"></div>
+            <div class="dots" id="pytorch2025-dots" aria-label="Choose a photo"></div>
+          </aside>
         </div>
+      </details>
 
-        <aside class="conf-gallery">
-          <div class="slideshow-container" id="pytorch2025-gallery" data-folder="PyTorch2025"></div>
-          <div class="dots" id="pytorch2025-dots" aria-label="Gallery pagination"></div>
-        </aside>
-      </div>
+      <details class="conf-entry" name="conference-archive">
+        <summary class="conf-summary">
+          <h3>
+            <span class="conf-title">AI + Dev Europe 2025 (Linux Foundation)</span>
+            <span class="conf-meta">August 2025 · Attended</span>
+          </h3>
+        </summary>
+        <div class="conf-row">
+          <div class="conf-info">
+            <p>
+              The conference focused on running open-source AI in production. The program covered how to train,
+              run, and evaluate generative models, along with AI agents and retrieval-augmented generation (RAG).
+            </p>
 
-      <hr class="conf-divider"/>
+            <p>
+              The program also covered cloud infrastructure, LLMOps and MLOps, data governance, and model safety.
+              Ethics, regulation, and quantum computing were on the agenda too.
+              <a href="https://events.linuxfoundation.org/ai-dev-europe/" target="_blank" rel="noopener">AI + Dev Europe event page</a>
+            </p>
+          </div>
 
-      <div class="conf-row">
-        <div class="conf-info">
-          <h3 style="margin:.2rem 0 .4rem;">AI + Dev Europe 2025 (Linux Foundation)</h3>
-          <div style="margin-bottom:.4rem; color:#555;">Attended — August 2025</div>
-
-          <p style="margin:.3rem 0 1rem;">
-            This conference focused on open-source AI in production—covering LLMOps, RAG, evaluation, safety/governance, and cloud-native training.
-            <a href="https://events.linuxfoundation.org/ai-dev-europe/" target="_blank" rel="noopener">Event details</a>
-          </p>
-
-          <ul style="margin-top:.6rem;">
-            <li>Event Keywords: Open Source AI, Generative AI, LLMs, Model Training & Inference, AI Agents, LLMOps/MLOps, Data Governance, Model Safety, Retrieval-Augmented Generation (RAG), Cloud-Native Infrastructure, Ethics & Regulation, Quantum Computing</li>
-          </ul>
+          <aside class="conf-gallery">
+            <div class="slideshow-container" id="ai-dev-gallery" data-folder="AI_Dev"></div>
+            <div class="dots" id="ai-dev-dots" aria-label="Choose a photo"></div>
+          </aside>
         </div>
-
-        <aside class="conf-gallery">
-          <div class="slideshow-container" id="ai-dev-gallery" data-folder="AI_Dev"></div>
-          <div class="dots" id="ai-dev-dots" aria-label="Gallery pagination"></div>
-        </aside>
-      </div>
+      </details>
     </div>
   </section>
 </main>
@@ -985,7 +1056,7 @@
 <footer>
   <div class="footer-inner">
     <div class="footer-logo">BD</div>
-    <span>&copy;2026 Abdulsalam Bande. All Rights Reserved.</span>
+    <span>&copy; 2026 Abdulsalam Bande. All rights reserved.</span>
   </div>
 </footer>
 
@@ -1123,7 +1194,7 @@ const sorted = [...events].sort((a, b) => {
       function renderPage() {
         if (!sorted.length) {
           body.innerHTML =
-            '<tr><td colspan="4" class="activity-muted">No activities have been added yet.</td></tr>';
+            '<tr><td colspan="4" class="activity-muted">No activities listed yet.</td></tr>';
           pagination.innerHTML = "";
           return;
         }
@@ -1232,8 +1303,7 @@ const sorted = [...events].sort((a, b) => {
     } catch (err) {
       loading.hidden = true;
       error.hidden = false;
-      error.textContent =
-        "Could not load the activity data. Keep pytorch_community_impact_data_with_photos.json in the same folder as index.html, and use null, not *null*.";
+      error.textContent = "The activity list couldn’t load. Try refreshing the page.";
       console.error(err);
     }
   }
@@ -1269,7 +1339,7 @@ const sorted = [...events].sort((a, b) => {
     evidenceModal.classList.add("open");
     document.body.classList.add("modal-open");
 
-    setEvidenceMessage("Loading photos…");
+    setEvidenceMessage(flyerUrl ? "Loading flyer…" : "Loading photos…");
 
     const request = flyerUrl
       ? Promise.resolve([{ name: "Flyer", url: flyerUrl }])
@@ -1280,9 +1350,7 @@ const sorted = [...events].sort((a, b) => {
 
     evidenceFiles = files;
     if (!evidenceFiles.length) {
-      setEvidenceMessage(
-        `No numbered photos were found in: ${folder}. Rename your photos as 1.jpg, 2.jpg, 3.jpg, etc.`
-      );
+      setEvidenceMessage("No photos are available for this event.");
       return;
     }
 
@@ -1292,7 +1360,7 @@ const sorted = [...events].sort((a, b) => {
 
   function renderEvidenceImage() {
     if (!evidenceFiles.length) {
-      setEvidenceMessage("No photos were found for this event.");
+      setEvidenceMessage("No photos are available for this event.");
       return;
     }
 
@@ -1307,22 +1375,24 @@ const sorted = [...events].sort((a, b) => {
     };
 
     evidenceImage.onerror = () => {
-      setEvidenceMessage(`Could not load image: ${currentFile.url}`);
+      setEvidenceMessage("This image couldn’t load.");
     };
 
     evidenceImage.src = currentFile.url;
-    evidenceImage.alt = `${evidenceTitle.textContent} — ${currentFile.name}`;
+    evidenceImage.alt = currentFile.name === "Flyer"
+      ? `Flyer for ${evidenceTitle.textContent}`
+      : `Photo ${evidenceIndex + 1} from ${evidenceTitle.textContent}`;
 
     const multiple = evidenceFiles.length > 1;
     evidencePrev.hidden = !multiple;
     evidenceNext.hidden = !multiple;
 
-    evidenceDots.innerHTML = evidenceFiles.map((file, index) => `
+    evidenceDots.innerHTML = evidenceFiles.map((_, index) => `
       <button
         type="button"
         class="evidence-dot ${index === evidenceIndex ? "active" : ""}"
         data-index="${index}"
-        aria-label="Go to ${activityEscapeHtml(file.name)}"
+        aria-label="Show image ${index + 1}"
       ></button>
     `).join("");
 
@@ -1396,16 +1466,35 @@ const sorted = [...events].sort((a, b) => {
     - first tries folder/images.txt
     - then tries numbered jpg/jpeg/png/webp files
   */
-  function buildGallery({containerId, dotsId, folder, altPrefix}) {
-    const galleryEl = document.getElementById(containerId);
-    const dotsEl = document.getElementById(dotsId);
+  function buildGallery(entry) {
+    const galleryEl = entry.querySelector(".slideshow-container");
+    const dotsEl = entry.querySelector(".dots");
 
     if (!galleryEl) return;
 
-    let slideIndex = 1;
-    let autoTimer = null;
+    const folder = galleryEl.dataset.folder;
+    const altPrefix = entry.querySelector(".conf-title").textContent;
 
-    (async function init() {
+    let slideIndex = 1;
+    let slideCount = 0;
+    let autoTimer = null;
+    let initialized = false;
+
+    entry.addEventListener("toggle", syncGallery);
+    syncGallery();
+
+    function syncGallery() {
+      if (!entry.open) {
+        stopAuto();
+      } else if (!initialized) {
+        initialized = true;
+        init();
+      } else {
+        startAuto();
+      }
+    }
+
+    async function init() {
       let files = await tryReadManifest(`${folder}/images.txt`);
 
       if (!files.length) {
@@ -1418,7 +1507,7 @@ const sorted = [...events].sort((a, b) => {
       }
 
       if (!files.length) {
-        galleryEl.innerHTML = '<p style="text-align:center;color:#555;margin:.5rem 0;">No images found.</p>';
+        galleryEl.innerHTML = '<p style="text-align:center;color:#555;margin:.5rem 0;">No photos available.</p>';
         return;
       }
 
@@ -1431,7 +1520,7 @@ const sorted = [...events].sort((a, b) => {
 
         const img = document.createElement("img");
         img.src = name.includes("/") ? name : `${folder}/${name}`;
-        img.alt = `${altPrefix} – Image ${i + 1}`;
+        img.alt = `Photo ${i + 1} from ${altPrefix}`;
 
         slide.appendChild(img);
         galleryEl.appendChild(slide);
@@ -1447,13 +1536,13 @@ const sorted = [...events].sort((a, b) => {
       if (files.length > 1) {
         const prev = document.createElement("a");
         prev.className = "prev";
-        prev.setAttribute("aria-label", "Previous");
+        prev.setAttribute("aria-label", "Previous photo");
         prev.textContent = "\u276E";
         prev.addEventListener("click", () => plusSlides(-1));
 
         const next = document.createElement("a");
         next.className = "next";
-        next.setAttribute("aria-label", "Next");
+        next.setAttribute("aria-label", "Next photo");
         next.textContent = "\u276F";
         next.addEventListener("click", () => plusSlides(1));
 
@@ -1461,9 +1550,10 @@ const sorted = [...events].sort((a, b) => {
         galleryEl.appendChild(next);
       }
 
+      slideCount = files.length;
       showSlides(slideIndex);
       startAuto();
-    })();
+    }
 
     async function tryReadManifest(url) {
       try {
@@ -1522,37 +1612,20 @@ const sorted = [...events].sort((a, b) => {
     }
 
     function startAuto() {
-      autoTimer = setInterval(() => plusSlides(1), 4500);
+      if (entry.open && slideCount > 1 && autoTimer === null) {
+        autoTimer = setInterval(() => plusSlides(1), 4500);
+      }
     }
 
     function stopAuto() {
-      if (autoTimer) {
+      if (autoTimer !== null) {
         clearInterval(autoTimer);
         autoTimer = null;
       }
     }
   }
 
-  buildGallery({
-    containerId: "pytorch2026-gallery",
-    dotsId: "pytorch2026-dots",
-    folder: "PyTorch2026",
-    altPrefix: "PyTorch Conference North America 2026"
-  });
-
-  buildGallery({
-    containerId: "pytorch2025-gallery",
-    dotsId: "pytorch2025-dots",
-    folder: "PyTorch2025",
-    altPrefix: "PyTorch Conference 2025"
-  });
-
-  buildGallery({
-    containerId: "ai-dev-gallery",
-    dotsId: "ai-dev-dots",
-    folder: "AI_Dev",
-    altPrefix: "AI + Dev Europe 2025"
-  });
+  document.querySelectorAll("#conferences .conf-entry").forEach(buildGallery);
 </script>
 </body>
 </html>

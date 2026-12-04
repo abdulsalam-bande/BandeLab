@@ -14,7 +14,7 @@
       "location": "Nigeria",
       "host_organization": "YALI Network",
       "attendance_count": 15,
-      "participation_impact": "15 peak live attendees explored AI careers, Python, tensors, PyTorch, and language-model inference through a live demonstration and a quiz with prizes.",
+      "participation_impact": "Live attendance peaked at 15. We talked about careers in AI and used a live demo to introduce Python, tensors, PyTorch, and how language models make predictions. The session also included a quiz with prizes.",
       "photos_dir": "event_photos/start-your-ai-career-with-pytorch-yali",
       "links": {}
     },
@@ -27,7 +27,7 @@
       "location": "Nigeria",
       "host_organization": "PyTorch Community Nigeria",
       "attendance_count": 15,
-      "participation_impact": "15 peak live attendees built a RAG pipeline using Nigerian documents, covering embeddings, retrieval, model integration, and a quiz with prizes.",
+      "participation_impact": "Attendees used Nigerian documents to build a RAG pipeline and worked through embeddings, retrieval, and model integration. Live attendance peaked at 15, and the session included a quiz with prizes.",
       "photos_dir": "event_photos/integrating-rag-with-pytorch",
       "links": {}
     },
@@ -40,7 +40,7 @@
       "location": "Nigeria",
       "host_organization": "YALI Network",
       "attendance_count": 20,
-      "participation_impact": "20 attendees used Google Colab and PyTorch to explore tensors, prepare data, build neural networks, and evaluate models. Slides and learning resources were shared afterward.",
+      "participation_impact": "In Google Colab, 20 attendees used PyTorch to work with tensors, prepare data, build neural networks, and evaluate their models. Slides and learning resources were shared afterward.",
       "photos_dir": "event_photos/hands-on-pytorch-workshop-yali",
       "links": {}
     },
@@ -54,7 +54,7 @@
       "host_organization": "YALI Network",
       "attendance_count": 20,
       "project_count": 4,
-      "participation_impact": "20 participants completed a 26-hour hackathon and submitted 4 working AI projects addressing local challenges in healthcare, agriculture, education, and community services.",
+      "participation_impact": "Twenty participants finished the 26-hour hackathon and submitted four working AI projects focused on local problems in healthcare, agriculture, education, and community services.",
       "photos_dir": "event_photos/pytorch-local-impact-hackathon",
       "links": {}
     },
@@ -67,7 +67,7 @@
       "location": "Sokoto Polytechnic, Sokoto, Nigeria",
       "host_organization": "Sokoto Polytechnic",
       "attendance_count": 40,
-      "participation_impact": "Around 40 students participated in a beginner-friendly session on using PyTorch for AI research, covering data preparation, model training, evaluation, and interpreting results.",
+      "participation_impact": "About 40 students attended this introduction to AI research with PyTorch. It covered preparing data, training and evaluating models, and interpreting the results.",
       "photos_dir": "event_photos/ai-research-with-pytorch-sokoto-polytechnic",
       "links": {}
     },
@@ -80,7 +80,7 @@
       "location": "Nigeria",
       "host_organization": "YALI Network",
       "attendance_count": null,
-      "participation_impact": "Scheduled practical session helping beginners understand tensors, pretrained models, and the basic steps involved in turning an AI idea into a simple working PyTorch application.",
+      "participation_impact": "This lab was for people new to PyTorch. The main exercise was to train a model to predict maternal health risk levels, then build a Gradio app to show its predictions. The outline also included tensors and pretrained models.",
       "flyer_url": "event_photos/first-ai-application-with-pytorch-yali/flyer.jpg",
       "photos_dir": "event_photos/first-ai-application-with-pytorch-yali",
       "links": {}
@@ -94,7 +94,7 @@
       "location": "Usmanu Danfodiyo University, Sokoto, Nigeria",
       "host_organization": "Usmanu Danfodiyo University, Sokoto",
       "attendance_count": null,
-      "participation_impact": "Scheduled hands-on introduction to PyTorch covering tensors, datasets, simple neural networks, model training, and evaluation through beginner-friendly examples.",
+      "participation_impact": "Participants will work through examples with tensors and datasets, then train and evaluate simple neural networks in PyTorch.",
       "photos_dir": "event_photos/tensors-to-neural-networks-udus",
       "links": {}
     },
@@ -107,7 +107,7 @@
       "location": "Sokoto State University, Sokoto, Nigeria",
       "host_organization": "Sokoto State University",
       "attendance_count": 35,
-      "participation_impact": "Around 35 students participated in a research-oriented session on turning a research question into a reproducible PyTorch experiment, including dataset preparation, model training, evaluation, and reporting results.",
+      "participation_impact": "About 35 students took part. The session showed how to turn a research question into a reproducible PyTorch experiment. We covered how to prepare the data, train and evaluate a model, and report the results.",
       "photos_dir": "event_photos/research-question-to-pytorch-experiment-ssu",
       "links": {}
     }
