@@ -372,6 +372,35 @@
       line-height: 1.65;
     }
 
+    .activity-program {
+      padding: .8rem .95rem;
+      border: 1px solid #e7d4af;
+      border-inline-start: 3px solid #a56d20;
+      border-radius: 0 10px 10px 0;
+      background: #fff8ea;
+      color: #2f2d2b;
+    }
+
+    .activity-program-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem .75rem;
+      margin-bottom: .45rem;
+    }
+
+    .activity-program h4,
+    .activity-program p { margin: 0; }
+    .activity-program h4 { font-size: 1rem; line-height: 1.35; }
+
+    .activity-program .status {
+      margin: 0;
+      border-color: #a56d20;
+      background: #fff1d7;
+      color: #5a3a00;
+      text-transform: none;
+    }
+
     .activity-table-wrap {
       overflow-x: auto;
       width: 100%;
@@ -1394,17 +1423,22 @@
 
         <div class="profile-bio">
           <p>
-            I’m a machine learning researcher with 6+ years of experience across academia and industry. I’ve worked in
-            multiple domains, especially Natural Language Processing and Computer Vision.
-            My master’s focused on applying machine learning to design prospective molecules for new drugs.
+            I’m a machine learning researcher with a strong background in software engineering and more than seven years of
+            experience across academia and industry. I’ve worked in several areas, including natural language processing
+            and computer vision. For my master’s research, I used machine learning to design candidate drug molecules for
+            a range of disease-related molecular targets.
           </p>
           <p>
-            At work, I work as both a full-stack developer and an ML engineer. I build systems that classify large,
-            multilingual data streams and fine-tune open-source generative models to extract signal while preserving
-            customer privacy and reducing costs.
-            This work has helped prevent data leaks and reduce financial risk for hundreds of customers.
+            As a full-stack developer, I apply machine learning to the systems I build and maintain. I’ve
+            built data pipelines and models that classify data from complex sources, fine-tuned open-source models to
+            extract useful signals, and monitored the systems once they were built. Protecting customer privacy and
+            reducing costs are part of that work. I’ve helped develop systems that proactively prevent data leaks and
+            reduce financial risk for hundreds of customers.
           </p>
-          <p>I am interested in reinforcement learning, quantum computing, and neuroscience.</p>
+          <p>
+            I’m drawn to machine learning projects with a clear benefit to society. I’m also interested in reinforcement
+            learning and neuroscience.
+          </p>
         </div>
       </div>
 
@@ -1657,6 +1691,19 @@
         I run PyTorch workshops and mentor students and developers in Nigeria.
         Some workshops introduce basics like tensors. In others, participants use PyTorch to build an app.
       </p>
+
+      <aside class="activity-context activity-program" aria-labelledby="student-program-title">
+        <div class="activity-program-heading">
+          <h4 id="student-program-title">PyTorch program for students</h4>
+          <span class="status">Planning phase</span>
+        </div>
+        <p>
+          I am working to overhaul my PyTorch ambassador initiative. I’m aiming to start the student program in early
+          2027. Students who pass an entrance exam will join a cohort for hands-on classes, either weekly or every
+          other week. The goal is to help them build their own PyTorch projects and work independently. I’m also
+          exploring ways to support students, including helping them get access to hardware.
+        </p>
+      </aside>
 
       <div id="activity-loading" class="activity-loading">Loading activities…</div>
       <div id="activity-error" class="activity-error" hidden></div>
