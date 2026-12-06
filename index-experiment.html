@@ -1,0 +1,2313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Abdulsalam Bande | BandeLab Experiment</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet"/>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'IBM Plex Mono', monospace;
+      margin: 0;
+      padding: 0;
+      color: #2F2D2BFF;
+      line-height: 1.8;
+      font-size: 1rem;
+      background-color: #f7f3ee;
+    }
+
+    @media (min-width: 901px) and (hover: hover) and (pointer: fine) {
+      body { zoom: 70%; }
+    }
+
+    a {
+      color: #388e3c;
+      text-decoration: none;
+    }
+
+    a:hover { text-decoration: underline; }
+
+    main {
+      padding: 2rem 1rem 4rem;
+      max-width: 1300px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 3rem;
+      scroll-margin-top: 7rem;
+    }
+
+    h2 {
+      font-size: 2.2rem;
+      margin: 0 0 1rem;
+    }
+
+    h3 { line-height: 1.35; }
+
+    .card,
+    .card-wide {
+      background: #f7f3ee;
+      padding: 2rem;
+      border-radius: 15px;
+      border: 2px solid #2f2d2b;
+      box-shadow: 0 8px 16px rgba(0,0,0,.07);
+      transition: box-shadow .2s ease;
+    }
+
+    @media (hover: hover) {
+      .card:hover,
+      .card-wide:hover { box-shadow: 0 9px 18px rgba(0,0,0,.1); }
+    }
+
+    .site-nav-toggle { display: none; }
+
+    .site-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .15rem .6rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: .45rem;
+      border-bottom: 1px solid #d7cec5;
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      align-items: center;
+      padding: .4rem .65rem;
+      border-radius: 6px;
+      color: #2f2d2b;
+      font-size: .95rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .site-nav a:hover {
+      background: #eee8e0;
+      text-decoration: none;
+    }
+
+    .site-nav a:focus-visible,
+    .site-nav-toggle:focus-visible {
+      outline: 2px solid #2f2d2b;
+      outline-offset: 2px;
+    }
+
+    .portfolio-list { margin: 0; padding-left: 1.25rem; }
+    .portfolio-list li + li { margin-top: .65rem; }
+
+    .portfolio-list a {
+      color: #2d6a2e;
+      text-underline-offset: .18em;
+    }
+
+    .portfolio-list a:not(.status) { text-decoration: underline; }
+
+    .portfolio-list p {
+      margin: .15rem 0 0;
+      color: #555;
+    }
+
+    .portfolio-list .status.award { color: #6d1222; }
+    .resource-links { font-size: .9em; }
+
+    .research-tabs:not([hidden]) {
+      display: flex;
+      gap: .25rem;
+      margin-bottom: 1rem;
+      border-bottom: 1px solid #d7cec5;
+    }
+
+    .research-tabs button {
+      min-height: 44px;
+      margin-bottom: -1px;
+      padding: .5rem .8rem;
+      border: 0;
+      border-bottom: 3px solid transparent;
+      border-radius: 6px 6px 0 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+      font-weight: 600;
+      line-height: 1.35;
+      cursor: pointer;
+    }
+
+    .research-tabs button:hover,
+    .research-tabs button[aria-selected="true"] { background: #eee8e0; }
+    .research-tabs button[aria-selected="true"] { border-bottom-color: #2f2d2b; }
+    .research-tabs button:focus-visible { outline: 2px solid #2f2d2b; outline-offset: -4px; }
+    .research-tabs:not([hidden]) ~ .research-panel > h3 { display: none; }
+    .research-panel [id] { scroll-margin-top: 1rem; }
+
+    /* ---------- About card ---------- */
+    .about-layout {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .profile-portrait {
+      flex: 0 0 auto;
+      max-width: 100%;
+    }
+
+    .profile-photo {
+      display: block;
+      width: 320px;
+      height: 390px;
+      max-width: 100%;
+      border-radius: 22px;
+      border: 2px solid #2f2d2b;
+      object-fit: cover;
+      box-shadow: 0 8px 16px rgba(0,0,0,.08);
+    }
+
+    .about-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .name-row {
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      flex-wrap: wrap;
+    }
+
+    .name-row h1 {
+      margin: 0;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .6rem;
+      font-size: 2.2rem;
+    }
+
+    .profile-award {
+      margin: .8rem 0;
+      padding: .55rem .8rem;
+      border-left: 3px solid #9b1c31;
+      border-radius: 0 6px 6px 0;
+      background: #fbe7ea;
+      color: #6d1222;
+      line-height: 1.5;
+    }
+
+    .profile-award strong { display: block; }
+    .profile-award a { color: inherit; text-decoration: underline; }
+
+    .ambassador-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: #d64b2c;
+      color: #fff;
+      font-weight: 600;
+      padding: .35rem .9rem;
+      border-radius: 999px;
+      font-size: .9rem;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.15);
+      text-decoration: none;
+      transition: transform .2s ease, box-shadow .2s ease;
+      white-space: nowrap;
+    }
+
+    .ambassador-badge:hover {
+      transform: scale(1.05);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      text-decoration: none;
+    }
+
+    .ambassador-badge img {
+      height: 20px;
+      width: auto;
+      display: block;
+    }
+
+    .profile-links {
+      width: 100%;
+      margin-top: .4rem;
+      display: flex;
+      justify-content: flex-start;
+      flex-wrap: wrap;
+      gap: .45rem;
+    }
+
+    .profile-links a {
+      color: #2f2d2b;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: .95rem;
+      transition: all .25s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: .4rem;
+      min-width: 2rem;
+      min-height: 2rem;
+      padding: .28rem .62rem;
+      border: 1.5px solid #2f2d2b;
+      border-radius: 999px;
+      background: #fff6;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .profile-links a:hover,
+    .profile-links a:focus {
+      background: #2f2d2b;
+      color: #fff;
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+
+    .profile-links a:focus-visible {
+      outline: 2px solid #2f2d2b;
+      outline-offset: 2px;
+    }
+
+    .profile-icon {
+      width: 1.05em;
+      height: 1.05em;
+      flex: none;
+      fill: currentColor;
+      color: var(--profile-icon-color, inherit);
+    }
+
+    .profile-link-youtube { --profile-icon-color: #c5221f; }
+    .profile-link-scholar { --profile-icon-color: #3569be; }
+    .profile-link-linkedin { --profile-icon-color: #0a66c2; }
+
+    .profile-links a:hover .profile-icon,
+    .profile-links a:focus .profile-icon { color: inherit; }
+
+    /* ---------- Status labels ---------- */
+    .status {
+      display: inline-block;
+      font-size: .78rem;
+      padding: .15rem .5rem;
+      border-radius: 999px;
+      border: 1px solid #2f2d2b;
+      background: #fff;
+      color: #2f2d2b;
+      margin-left: .4rem;
+      text-transform: capitalize;
+      white-space: nowrap;
+    }
+
+    .status.published,
+    .status.completed {
+      background: #e7f7e8;
+      border-color: #2d6a2e;
+      color: #1e4c20;
+    }
+
+    .status.preprint,
+    .status.scheduled {
+      background: #fff6e5;
+      border-color: #8a5800;
+      color: #5a3a00;
+    }
+
+    .status.award {
+      background: #fbe7ea;
+      border-color: #9b1c31;
+      color: #6d1222;
+    }
+
+    .status.proposed {
+      background: #ece9ff;
+      border-color: #5b4ca3;
+      color: #40347d;
+    }
+
+    .status.ongoing {
+      background: #e8f2ff;
+      border-color: #2d5f91;
+      color: #1d456d;
+    }
+
+    /* ---------- PyTorch Ambassador Activities ---------- */
+    .activities-section { margin: 0; }
+
+    #activity-content {
+      min-height: 440px;
+    }
+
+    .activities-section h3 {
+      margin: 0 .35rem .9rem;
+    }
+
+    .activity-legend {
+      display: flex;
+      gap: .5rem;
+      flex-wrap: wrap;
+      margin: 0 .35rem .8rem;
+    }
+
+    .activity-context {
+      margin: 0 .35rem 1.2rem;
+      max-width: 1050px;
+      color: #555;
+      font-size: .92rem;
+      line-height: 1.65;
+    }
+
+    .activity-program {
+      padding: .8rem .95rem;
+      border: 1px solid #e7d4af;
+      border-inline-start: 3px solid #a56d20;
+      border-radius: 0 10px 10px 0;
+      background: #fff8ea;
+      color: #2f2d2b;
+    }
+
+    .activity-program-heading {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: .4rem .75rem;
+      margin-bottom: .45rem;
+    }
+
+    .activity-program h4,
+    .activity-program p { margin: 0; }
+    .activity-program h4 { font-size: 1rem; line-height: 1.35; }
+
+    .activity-program .status {
+      margin: 0;
+      border-color: #a56d20;
+      background: #fff1d7;
+      color: #5a3a00;
+      text-transform: none;
+    }
+
+    .activity-table-wrap {
+      overflow-x: auto;
+      width: 100%;
+      margin: 0;
+      border: 2px solid #2f2d2b;
+      border-radius: 12px;
+      background: #fff7;
+    }
+
+    .activity-table {
+      width: 100%;
+      min-width: 900px;
+      border-collapse: collapse;
+    }
+
+    .activity-table th,
+    .activity-table td {
+      padding: .85rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid rgba(47,45,43,.2);
+    }
+
+    .activity-table th {
+      background: #2f2d2b;
+      color: #f7f3ee;
+      font-size: .84rem;
+    }
+
+    .activity-table th:nth-child(1),
+    .activity-table td:nth-child(1) {
+      min-width: 240px;
+      width: 23%;
+    }
+
+    .activity-table th:nth-child(2),
+    .activity-table td:nth-child(2) {
+      min-width: 120px;
+      width: 12%;
+    }
+
+    .activity-table th:nth-child(3),
+    .activity-table td:nth-child(3) {
+      min-width: 190px;
+      width: 18%;
+    }
+
+    .activity-table th:nth-child(4),
+    .activity-table td:nth-child(4) {
+      min-width: 440px;
+      width: 47%;
+    }
+
+    .activity-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .activity-table tbody tr:hover {
+      background: rgba(214,75,44,.05);
+    }
+
+    .activity-table-label { display: none; }
+
+    @media (max-width: 900px), (max-width: 1100px) and (pointer: coarse) {
+      .activity-table-wrap {
+        overflow: visible;
+        border: 0;
+        background: transparent;
+      }
+
+      .activity-table {
+        position: relative;
+        min-width: 0;
+      }
+
+      .activity-table,
+      .activity-table tbody { display: block; }
+
+      .activity-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+
+      .activity-table tbody tr {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: .65rem .8rem;
+        padding: .85rem;
+        border: 1px solid #d7cec5;
+        border-radius: 12px;
+        background: #fff7;
+        line-height: 1.5;
+        scroll-margin-top: .65rem;
+      }
+
+      .activity-table tbody tr + tr { margin-top: .75rem; }
+
+      .activity-table td:nth-child(n) {
+        min-width: 0;
+        width: auto;
+        padding: 0;
+        border: 0;
+        overflow-wrap: anywhere;
+      }
+
+      .activity-table td:first-child,
+      .activity-table td:last-child { grid-column: 1 / -1; }
+
+      .activity-table td:last-child:not(:first-child) {
+        border-top: 1px solid #d7cec5;
+        padding-top: .65rem;
+      }
+
+      .activity-table-label {
+        display: block;
+        margin-bottom: .15rem;
+        color: #555;
+        font-size: .75rem;
+        font-weight: 600;
+      }
+
+      .activity-table .evidence-button,
+      .activity-pagination button { min-height: 2.75rem; }
+
+      .activity-pagination button { min-width: 2.75rem; }
+    }
+
+    .activity-title {
+      display: block;
+      font-weight: 600;
+      margin-bottom: .2rem;
+    }
+
+    .activity-muted {
+      color: #666;
+      font-size: .84rem;
+    }
+
+    .participation-impact-cell {
+      min-width: 440px;
+    }
+
+    .evidence-button {
+      margin-top: .7rem;
+      font-family: inherit;
+      border: 1.5px solid #2f2d2b;
+      border-radius: 999px;
+      background: #fff;
+      color: #2f2d2b;
+      padding: .28rem .7rem;
+      cursor: pointer;
+      font-size: .78rem;
+      font-weight: 500;
+    }
+
+    .evidence-button:hover {
+      background: #2f2d2b;
+      color: #fff;
+    }
+
+    .activity-pagination {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .45rem;
+      flex-wrap: wrap;
+      margin-top: 1rem;
+    }
+
+    .activity-pagination button {
+      font-family: inherit;
+      border: 1.5px solid #2f2d2b;
+      border-radius: 8px;
+      background: #f7f3ee;
+      color: #2f2d2b;
+      padding: .35rem .65rem;
+      cursor: pointer;
+      font-size: .82rem;
+    }
+
+    .activity-pagination button:hover:not(:disabled) {
+      background: #2f2d2b;
+      color: #fff;
+    }
+
+    .activity-pagination button.active {
+      background: #d64b2c;
+      border-color: #d64b2c;
+      color: #fff;
+    }
+
+    .activity-pagination button:disabled {
+      opacity: .4;
+      cursor: not-allowed;
+    }
+
+    .activity-page-info {
+      color: #666;
+      font-size: .8rem;
+      margin-left: .35rem;
+    }
+
+    .activity-loading,
+    .activity-error {
+      padding: 1rem;
+      border: 2px dashed #2f2d2b;
+      border-radius: 12px;
+      text-align: center;
+    }
+
+    .activity-error {
+      background: #fbe7ea;
+      color: #6d1222;
+      border-color: #9b1c31;
+    }
+
+    /* ---------- Conferences ---------- */
+    #conferences-title { margin-bottom: .65rem; }
+
+    .conf-entry + .conf-entry { border-top: 1px solid #d7cec5; }
+
+    .conf-summary {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1rem;
+      padding: .6rem .55rem;
+      border-radius: 6px;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .conf-summary::-webkit-details-marker { display: none; }
+    .conf-summary:hover { background: #eee8e0; }
+    .conf-summary:focus-visible {
+      outline: 2px solid #2f2d2b;
+      outline-offset: -2px;
+    }
+
+    .conf-summary::after {
+      content: "";
+      width: .55rem;
+      height: .55rem;
+      border: solid currentColor;
+      border-width: 0 2px 2px 0;
+      margin: 0 .35rem .25rem 0;
+      transform: rotate(45deg);
+    }
+
+    .conf-entry[open] > .conf-summary::after {
+      margin-bottom: -.25rem;
+      transform: rotate(225deg);
+    }
+
+    .conf-summary h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      overflow-wrap: anywhere;
+    }
+
+    .conf-meta {
+      display: block;
+      margin-top: .25rem;
+      color: #555;
+      font-size: .88rem;
+      font-weight: 400;
+      line-height: 1.5;
+    }
+
+    .conf-row {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      padding: .3rem .55rem .85rem;
+    }
+
+    .conf-info {
+      flex: 1 1 360px;
+      min-width: 0;
+    }
+
+    .conf-info > :first-child { margin-top: 0; }
+
+    .conf-gallery {
+      flex: 0 0 370px;
+      max-width: 370px;
+      width: 100%;
+    }
+
+    .conf-gallery .mySlides img {
+      height: 260px;
+      aspect-ratio: auto;
+      object-fit: cover;
+    }
+
+    #pytorch2026-gallery .mySlides img { object-fit: contain; }
+
+    /* ---------- Slideshow: original conference gallery ---------- */
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      margin: 0;
+      border-radius: 15px;
+      overflow: hidden;
+      border: 2px solid #2f2d2b;
+      box-shadow: 0 8px 16px rgba(0,0,0,.1);
+      background: #f7f3ee;
+      touch-action: pan-y;
+    }
+
+    .mySlides { display: none; }
+
+    .mySlides img {
+      width: 100%;
+      height: auto;
+      border-radius: 15px;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .slideshow-container :is(.prev, .next) {
+      cursor: pointer;
+      position: absolute;
+      top: 50%;
+      padding: .6rem .8rem;
+      color: #fff;
+      font-family: inherit;
+      font-weight: bold;
+      font-size: 1.1rem;
+      line-height: 1.8;
+      border: 0;
+      border-radius: 6px;
+      user-select: none;
+      background: rgba(0,0,0,0.35);
+      transform: translateY(-50%);
+    }
+
+    .slideshow-container .next { right: .5rem; }
+    .slideshow-container .prev { left: .5rem; }
+
+    .slideshow-container :is(.prev, .next):hover {
+      background: rgba(0,0,0,0.6);
+    }
+
+    .dots {
+      text-align: center;
+      margin-top: .5rem;
+    }
+
+    .dot,
+    .evidence-dot {
+      cursor: pointer;
+      height: 9px;
+      width: 9px;
+      display: inline-grid;
+      place-items: center;
+      padding: 0;
+      border: 0;
+      background: transparent;
+    }
+
+    .dot { margin: 0 3px; }
+
+    :is(.dot, .evidence-dot)::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background-color: #bbb;
+      transition: background-color .3s ease;
+    }
+
+    :is(.dot, .evidence-dot):is(.active, :hover)::before {
+      background-color: #d64b2c;
+    }
+
+    :is(.dot, .evidence-dot, .evidence-close):focus-visible {
+      outline: 2px solid #2f2d2b;
+      outline-offset: 2px;
+    }
+
+    .slideshow-container :is(.prev, .next):focus-visible,
+    .evidence-arrow:focus-visible {
+      outline: 2px solid #fff;
+      outline-offset: 2px;
+      box-shadow: 0 0 0 4px #2f2d2b;
+    }
+
+    .fade { animation: fade .8s; }
+
+    @keyframes fade {
+      from { opacity: .4; }
+      to { opacity: 1; }
+    }
+
+    /* ---------- Event photo modal ---------- */
+    .evidence-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+      background: rgba(20,19,18,.78);
+      backdrop-filter: blur(8px);
+    }
+
+    .evidence-modal.open { display: flex; }
+
+    .evidence-dialog {
+      width: min(920px, 96vw);
+      max-height: 92vh;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border: 2px solid #2f2d2b;
+      border-radius: 18px;
+      background: #f7f3ee;
+      box-shadow: 0 20px 60px rgba(0,0,0,.35);
+    }
+
+    .evidence-dialog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: .9rem 1rem;
+      border-bottom: 2px solid #2f2d2b;
+    }
+
+    .evidence-dialog-title {
+      margin: 0;
+      font-size: 1.05rem;
+      overflow-wrap: anywhere;
+    }
+
+    .evidence-close {
+      width: 34px;
+      height: 34px;
+      flex: 0 0 auto;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      border: 1.5px solid #2f2d2b;
+      border-radius: 50%;
+      background: #fff;
+      cursor: pointer;
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    .evidence-gallery {
+      position: relative;
+      min-height: 420px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: #1e1d1c;
+      touch-action: pan-y;
+    }
+
+    .evidence-gallery img {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      display: block;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+
+    .evidence-gallery-message {
+      color: #f7f3ee;
+      padding: 2rem;
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
+    .evidence-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 42px;
+      height: 42px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(247,243,238,.9);
+      cursor: pointer;
+      font-size: 1.25rem;
+      font-weight: bold;
+      user-select: none;
+      z-index: 2;
+      color: #2f2d2b;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .evidence-arrow.prev { left: .8rem; }
+    .evidence-arrow.next { right: .8rem; }
+
+    .evidence-gallery > [hidden] { display: none; }
+
+    .evidence-gallery-footer {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .7rem;
+      padding: .7rem 1rem;
+      border-top: 2px solid #2f2d2b;
+      font-size: .82rem;
+      color: #666;
+    }
+
+    .evidence-dots {
+      display: flex;
+      gap: .35rem;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    @media (max-width: 600px), (max-height: 540px), (pointer: coarse) {
+      .slideshow-container :is(.prev, .next),
+      .evidence-arrow,
+      .evidence-close {
+        width: 44px;
+        height: 44px;
+      }
+
+      .slideshow-container :is(.prev, .next) {
+        padding: 0;
+        background: rgba(0,0,0,.62);
+      }
+
+      .dots,
+      .evidence-dots {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0;
+      }
+
+      .dots { margin-top: .25rem; }
+
+      .dot,
+      .evidence-dot {
+        width: 32px;
+        height: 32px;
+        margin: 0;
+      }
+
+      .evidence-modal {
+        height: 100vh;
+        height: 100dvh;
+        padding: .5rem;
+        padding: max(.5rem, env(safe-area-inset-top)) max(.5rem, env(safe-area-inset-right))
+          max(.5rem, env(safe-area-inset-bottom)) max(.5rem, env(safe-area-inset-left));
+      }
+
+      .evidence-dialog {
+        width: min(100%, 920px);
+        max-height: 100%;
+      }
+
+      .evidence-dialog-header {
+        position: sticky;
+        top: 0;
+        z-index: 3;
+        padding: .5rem .65rem;
+        background: #f7f3ee;
+      }
+
+      .evidence-dialog .evidence-gallery { min-height: 8rem; }
+
+      .evidence-gallery img {
+        height: min(60vh, 28rem);
+        height: min(60dvh, 28rem);
+        max-height: none;
+      }
+
+      .evidence-gallery-footer { padding: .25rem .5rem; }
+      #evidence-counter { white-space: nowrap; }
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+      background: #2f2d2b;
+      color: #f2e9de;
+      border-top: 8px solid #f2e9de;
+      font-family: monospace;
+    }
+
+    footer .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: .6rem;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .footer-logo {
+      background: #f2e9de;
+      color: #2f2d2b;
+      border-radius: 50%;
+      width: 28px;
+      height: 28px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: bold;
+      font-size: .85rem;
+      flex: 0 0 auto;
+      margin: 0;
+    }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 900px) {
+      main { padding: 1.2rem .9rem 3rem; }
+
+      .card,
+      .card-wide { padding: 1.4rem; }
+
+      .about-layout {
+        flex-direction: column;
+        gap: 1.4rem;
+      }
+
+      .profile-portrait { width: 100%; }
+
+      .profile-photo {
+        width: 100%;
+        height: auto;
+        max-height: 520px;
+        object-fit: cover;
+      }
+
+      .conf-row {
+        flex-direction: column;
+        gap: .8rem;
+      }
+
+      .conf-info { max-width: 100%; }
+
+      .conf-info,
+      .conf-gallery { flex: 1 1 auto; }
+
+      .conf-gallery .mySlides img { height: 230px; }
+    }
+
+    @media (max-width: 600px) {
+      #activity-content {
+        min-height: auto;
+      }
+
+      body {
+        line-height: 1.65;
+      }
+
+      html { scroll-padding-top: 3.5rem; }
+      main { padding: .7rem .75rem 2.5rem; }
+      section { margin-bottom: 1.25rem; scroll-margin-top: .55rem; }
+
+      .card,
+      .card-wide {
+        padding: 1rem;
+        border-radius: 14px;
+      }
+
+      h2 { font-size: 1.5rem; }
+
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        margin-bottom: .75rem;
+        background: #f7f3ee;
+      }
+
+      .site-nav-toggle:not([hidden]) {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 44px;
+        padding: .45rem .8rem;
+        border: 1px solid #2f2d2b;
+        border-radius: 8px;
+        background: #f7f3ee;
+        color: inherit;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .site-nav-toggle::after {
+        content: "";
+        width: .55rem;
+        height: .55rem;
+        margin-bottom: .25rem;
+        border: solid currentColor;
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
+
+      .site-nav-toggle[aria-expanded="true"]::after {
+        margin-bottom: -.25rem;
+        transform: rotate(225deg);
+      }
+
+      .site-nav { gap: .15rem .25rem; }
+      .site-nav a { min-height: 44px; padding: .35rem .65rem; font-size: .9rem; }
+
+      .site-nav-toggle:not([hidden]) + .site-nav {
+        display: grid;
+        position: absolute;
+        inset: calc(100% + .25rem) 0 auto;
+        max-height: calc(100dvh - 3.5rem);
+        overflow-y: auto;
+        margin: 0;
+        padding: .25rem;
+        border: 1px solid #2f2d2b;
+        border-radius: 8px;
+        background: #f7f3ee;
+        box-shadow: 0 6px 12px rgba(0,0,0,.12);
+      }
+
+      .site-nav-toggle[aria-expanded="false"]:not([hidden]) + .site-nav { display: none; }
+      .site-nav-toggle:not([hidden]) + .site-nav a { white-space: normal; }
+
+      .research-tabs button {
+        flex: 1 1 0;
+        min-width: 0;
+        padding-inline: .35rem;
+        font-size: .88rem;
+        overflow-wrap: anywhere;
+      }
+
+      .about-layout {
+        display: grid;
+        grid-template-columns: clamp(4rem, 23vw, 5.75rem) minmax(0, 1fr);
+        align-items: center;
+        gap: .85rem .75rem;
+      }
+
+      .about-content { display: contents; }
+
+      .name-row h1 {
+        font-size: clamp(1.25rem, 5.5vw, 1.65rem);
+        line-height: 1.2;
+        gap: .35rem;
+      }
+
+      .profile-photo {
+        height: auto;
+        aspect-ratio: 1;
+        border-radius: 12px;
+        object-position: center 35%;
+      }
+
+      .ambassador-badge {
+        min-height: 44px;
+        font-size: .74rem;
+        line-height: 1.15;
+        padding: .28rem .55rem;
+        white-space: normal;
+      }
+
+      .ambassador-badge img { flex: none; height: 16px; }
+
+      .profile-award,
+      .about-content > p,
+      .profile-links {
+        grid-column: 1 / -1;
+        margin: 0;
+      }
+
+      .profile-links { grid-row: 3; gap: .45rem; }
+
+      .profile-links a {
+        min-width: 44px;
+        min-height: 44px;
+        font-size: .84rem;
+        padding: .25rem .55rem;
+      }
+
+      .portfolio-list { overflow-wrap: anywhere; }
+
+      ul { padding-left: 1.2rem; }
+      li { margin-bottom: .7rem; }
+
+      .status {
+        margin-left: 0;
+        margin-top: .25rem;
+      }
+
+      .activity-context {
+        font-size: .86rem;
+        line-height: 1.55;
+      }
+
+      .conf-gallery .mySlides img { height: 200px; }
+
+      footer .footer-inner {
+        font-size: .8rem;
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 390px) {
+      .conf-gallery .mySlides img { height: 180px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade { animation: none; }
+    }
+  </style>
+</head>
+
+<body>
+<main>
+  <div class="site-header">
+    <button id="site-nav-toggle" class="site-nav-toggle" type="button" aria-controls="site-nav" aria-expanded="false" hidden>Sections</button>
+    <nav id="site-nav" class="site-nav" aria-label="Main navigation">
+      <a href="#about">About</a>
+      <a href="#research">Research</a>
+      <a href="#projects">Selected Repositories</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#community">Community &amp; Activities</a>
+    </nav>
+  </div>
+
+  <section id="about" class="card" aria-label="About" tabindex="-1">
+    <div class="about-layout">
+      <picture class="profile-portrait">
+        <source srcset="profile-experiment.webp" type="image/webp">
+        <img src="IMG_9276.jpeg" width="640" height="858" alt="Abdulsalam Bande" class="profile-photo" fetchpriority="high">
+      </picture>
+
+      <div class="about-content">
+        <div class="name-row">
+          <h1>
+            Abdulsalam Bande
+            <a href="https://pytorch.org/programs/ambassadors/?ajs_aid=0a6169ce-b2ba-4613-97de-8d1e16bb5dda" target="_blank" rel="noopener" class="ambassador-badge">
+              <img src="pytorch_logo.png" alt="PyTorch Logo"> PyTorch Ambassador
+            </a>
+          </h1>
+        </div>
+
+        <div id="award-2026" class="profile-award">
+          <strong>Knowledge Enhancer</strong>
+          <a href="https://pytorch.org/blog/2026-pytorch-foundation-contributor-awards/" target="_blank" rel="noopener">2026 PyTorch Foundation Contributor Award</a>
+        </div>
+
+        <p>
+          I’m a machine learning researcher with a strong background in software engineering and more than seven years of
+          experience across academia and industry. I’ve worked in several areas, including natural language processing
+          and computer vision. For my master’s research, I used machine learning to design candidate drug molecules for
+          a range of disease-related molecular targets.
+        </p>
+        <p>
+          As a full-stack developer, I apply machine learning to the systems I build and maintain. I’ve
+          built data pipelines and models that classify data from complex sources, fine-tuned open-source models to
+          extract useful signals, and monitored the systems once they were built. Protecting customer privacy and
+          reducing costs are part of that work. I’ve helped develop systems that proactively prevent data leaks and
+          reduce financial risk for hundreds of customers.
+        </p>
+        <p>
+          I’m drawn to machine learning projects with a clear benefit to society. I’m also interested in reinforcement
+          learning and neuroscience.
+        </p>
+      </div>
+
+      <div class="profile-links">
+        <!-- Profile marks from Simple Icons 11.15.0 (CC0). -->
+        <a class="profile-link-youtube" href="https://www.youtube.com/@machinelearningwithpytorch" target="_blank" rel="noopener noreferrer">
+          <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+          </svg>
+          YouTube
+        </a>
+        <a class="profile-link-scholar" href="https://scholar.google.com/citations?user=OlrA3O8AAAAJ&hl=en" target="_blank" rel="noopener noreferrer">
+          <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/>
+          </svg>
+          Google Scholar
+        </a>
+        <a href="https://github.com/abdulsalam-bande" target="_blank" rel="noopener noreferrer">
+          <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://x.com/abdulsalambande" target="_blank" rel="noopener noreferrer" aria-label="X">
+          <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/>
+          </svg>
+        </a>
+        <a class="profile-link-linkedin" href="https://www.linkedin.com/in/abdulsalam-bande-ml" target="_blank" rel="noopener noreferrer">
+          <svg class="profile-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="card-wide" aria-labelledby="research-title" tabindex="-1">
+    <h2 id="research-title">Research</h2>
+    <div class="research-tabs" role="tablist" aria-label="Research categories" hidden>
+      <button id="publications-title" type="button" role="tab" aria-controls="publications" aria-selected="true">Papers &amp; Preprints</button>
+      <button id="presentations-title" type="button" role="tab" aria-controls="presentations" aria-selected="false" tabindex="-1">Posters &amp; Presentations</button>
+    </div>
+
+    <div id="publications" class="research-panel">
+      <h3>Papers &amp; Preprints</h3>
+      <ul class="portfolio-list">
+        <li id="molecular-docking" tabindex="-1">
+          <em><a href="https://pubmed.ncbi.nlm.nih.gov/38850231/" target="_blank" rel="noopener">Accelerating Molecular Docking using Machine Learning Methods</a></em>
+          <span class="status published">Published</span>
+          <p>Molecular Informatics, 2024.</p>
+          <p class="resource-links"><a href="#swift-dock">Swift Dock project</a></p>
+        </li>
+        <li id="bioclina-paper" tabindex="-1">
+          <em>Exploiting Cross-Domain Knowledge of Large Language Models for Robust Healthcare Applications</em>
+          <span class="status preprint">Preprint</span>
+          <a class="status award" href="https://drive.google.com/file/d/1Qo3CcmP6s314yBG5kFMmopxVgDdzrjxn/view" target="_blank" rel="noopener">Best Paper Presenter</a>
+          <p class="resource-links">
+            <a href="#bioclina-presentation">BioClina 2024 presentation</a> ·
+            <a href="https://www.youtube.com/watch?v=op0eyu2zdB0" target="_blank" rel="noopener">Watch the talk</a>
+          </p>
+        </li>
+        <li id="ichsm-paper" tabindex="-1">
+          <em>Leveraging Large Language Models to Bridge Healthcare Gaps in Underdeveloped Countries</em>
+          <span class="status preprint">Preprint</span>
+          <p class="resource-links">
+            <a href="#ichsm-presentation">ICHSM 2024 presentation</a> ·
+            <a href="https://www.ichsm.org/ICHSM2024-Program.pdf#page=35" target="_blank" rel="noopener">Conference program (p. 35)</a>
+          </p>
+        </li>
+      </ul>
+    </div>
+
+    <div id="presentations" class="research-panel">
+      <h3>Posters &amp; Presentations</h3>
+      <ul class="portfolio-list">
+        <li id="errc-poster" tabindex="-1">
+          <a href="https://events.linuxfoundation.org/pytorch-conference-north-america/program/schedule-posters/?id=1295116" target="_blank" rel="noopener"><em>ERRC: Entropy-Reinvested Residual Correction for Tensor-Parallel LLM Communication</em></a>
+          <p>Poster at <a href="#conferences">PyTorch Conference North America 2026</a> in San Jose.</p>
+        </li>
+        <li>
+          <a href="#molecular-docking">Molecular docking</a>
+          <p>I presented this work at InSyB 2021 in Istanbul.</p>
+        </li>
+        <li id="bioclina-presentation" tabindex="-1">
+          <a href="#bioclina-paper">Cross-domain LLM knowledge for healthcare</a>
+          <p>BioClina 2024, International Conference on Biological &amp; Clinical Studies. Istanbul, Oct 9–10, 2024.</p>
+        </li>
+        <li id="ichsm-presentation" tabindex="-1">
+          <a href="#ichsm-paper">LLMs and healthcare gaps</a>
+          <p>ICHSM 2024, 7th International Conference on Healthcare Service Management. Istanbul, online.</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="conferences" class="card-wide" aria-labelledby="conferences-title">
+    <h2 id="conferences-title">Conferences</h2>
+
+    <div class="conf-section">
+      <details class="conf-entry" name="conference-archive">
+        <summary class="conf-summary">
+          <h3>
+            <span class="conf-title">PyTorch Conference North America 2026</span>
+            <span class="conf-meta">Oct 20–21, 2026 · San Jose, California · Poster presenter</span>
+          </h3>
+        </summary>
+        <div class="conf-row">
+          <div class="conf-info">
+            <ul>
+              <li>
+                I presented <a href="#errc-poster">my ERRC poster</a>.
+                The idea was to help devices exchange less data while working together to run a large language model.
+              </li>
+              <li>I received the <a href="#award-2026">Knowledge Enhancer award</a> at the conference.</li>
+            </ul>
+          </div>
+
+          <aside class="conf-gallery">
+            <div class="slideshow-container" id="pytorch2026-gallery" data-folder="PyTorch2026"></div>
+            <div class="dots" id="pytorch2026-dots" role="group" aria-label="Choose a photo"></div>
+          </aside>
+        </div>
+      </details>
+
+      <details class="conf-entry" name="conference-archive">
+        <summary class="conf-summary">
+          <h3>
+            <span class="conf-title">PyTorch Conference 2025 (Linux Foundation)</span>
+            <span class="conf-meta">Oct 22–23, 2025 · San Francisco · Attended</span>
+          </h3>
+        </summary>
+        <div class="conf-row">
+          <div class="conf-info">
+            <ul>
+              <li>I was nominated for the <a href="https://pytorch.org/contributor-awards/" target="_blank" rel="noopener">2025 PyTorch Contributor Award</a>.</li>
+              <li>
+                The program covered reinforcement learning, LLM inference, model optimization, and distributed training.
+                Sessions also looked at quantization, deploying models on edge devices, open-source governance, and where AI infrastructure is headed.
+              </li>
+              <li>Attendees included project maintainers, ambassadors, researchers, and people working in industry.</li>
+            </ul>
+          </div>
+
+          <aside class="conf-gallery">
+            <div class="slideshow-container" id="pytorch2025-gallery" data-folder="PyTorch2025"></div>
+            <div class="dots" id="pytorch2025-dots" role="group" aria-label="Choose a photo"></div>
+          </aside>
+        </div>
+      </details>
+
+      <details class="conf-entry" name="conference-archive">
+        <summary class="conf-summary">
+          <h3>
+            <span class="conf-title">AI + Dev Europe 2025 (Linux Foundation)</span>
+            <span class="conf-meta">August 2025 · Attended</span>
+          </h3>
+        </summary>
+        <div class="conf-row">
+          <div class="conf-info">
+            <p>
+              The conference focused on running open-source AI in production. The program covered how to train,
+              run, and evaluate generative models, along with AI agents and retrieval-augmented generation (RAG).
+            </p>
+
+            <p>
+              The program also covered cloud infrastructure, LLMOps and MLOps, data governance, and model safety.
+              Ethics, regulation, and quantum computing were on the agenda too.
+              <a href="https://events.linuxfoundation.org/ai-dev-europe/" target="_blank" rel="noopener">AI + Dev Europe event page</a>
+            </p>
+          </div>
+
+          <aside class="conf-gallery">
+            <div class="slideshow-container" id="ai-dev-gallery" data-folder="AI_Dev"></div>
+            <div class="dots" id="ai-dev-dots" role="group" aria-label="Choose a photo"></div>
+          </aside>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="projects" class="card-wide" aria-labelledby="projects-title" tabindex="-1">
+    <h2 id="projects-title">Selected Repositories</h2>
+    <ul id="software" class="portfolio-list">
+      <li>
+        <a href="https://github.com/abdulsalam-bande/ml-with-pytorch" target="_blank" rel="noopener">ML with PyTorch</a>
+        <p>Jupyter notebooks on neural network layers, attention, backpropagation, and GPT training.</p>
+      </li>
+      <li>
+        <a href="https://github.com/abdulsalam-bande/ml-research-to-pytorch" target="_blank" rel="noopener">ML Research to PyTorch</a>
+        <p>Notes and focused PyTorch implementations for selected machine learning papers.</p>
+      </li>
+      <li id="swift-dock">
+        <a href="https://github.com/abdulsalam-bande/swifty" target="_blank" rel="noopener">Swift Dock</a>
+        <p>Code from my molecular docking paper that uses machine learning to predict docking scores.</p>
+      </li>
+      <li>
+        <a href="https://github.com/abdulsalam-bande/reinforcement-learning" target="_blank" rel="noopener">Reinforcement Learning</a>
+        <p>Worked examples in NumPy and Jupyter, from Markov chains to Q-learning.</p>
+      </li>
+      <li>
+        <a href="https://github.com/abdulsalam-bande/KDeep" target="_blank" rel="noopener">KDeep</a>
+        <p>An implementation of the published 3D CNN architecture for predicting protein–ligand binding affinity.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="teaching" class="card-wide" aria-labelledby="teaching-title" tabindex="-1">
+    <h2 id="teaching-title">Teaching</h2>
+    <ul class="portfolio-list">
+      <li>
+        <a href="https://www.youtube.com/playlist?list=PLKhOYVQTFteKW0wwxHg04-tzKqqe4dxBu" target="_blank" rel="noopener">Reinforcement Learning Part 1: Classical Foundations</a>
+        <p>Work through Markov chains, value functions, and policy iteration in my <a href="https://github.com/abdulsalam-bande/reinforcement-learning#learning-path" target="_blank" rel="noopener">NumPy notebooks</a>.</p>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/playlist?list=PLKhOYVQTFteJ6AUBQdilE4Md5UdLfkUMS" target="_blank" rel="noopener">Transformer Encoder Layer</a>
+        <p>Step through self-attention, layer normalization, and the feed-forward network in my <a href="https://github.com/abdulsalam-bande/ml-with-pytorch/blob/main/transformer-layers/torch_nn_transformer_encoder_layer.ipynb" target="_blank" rel="noopener">encoder notebook</a>.</p>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/playlist?list=PLKhOYVQTFteKHKJS29_fUHbI4I5NSrbT8" target="_blank" rel="noopener">GPT Training</a>
+        <p>Follow a <a href="https://github.com/abdulsalam-bande/ml-with-pytorch/blob/main/min-gpt/mini_gpt_pretraining.ipynb" target="_blank" rel="noopener">small GPT pretraining example</a> from character tokenization through one optimizer update.</p>
+      </li>
+      <li>
+        <a href="https://www.youtube.com/playlist?list=PLKhOYVQTFteIlbarABqU1yu-wylhUkcp6" target="_blank" rel="noopener">Apple Machine Learning Research &amp; AI Systems</a>
+        <p>Start with <a href="https://machinelearning.apple.com/research/epicache" target="_blank" rel="noopener">Apple’s EpiCache paper</a> on managing model memory in long conversations, then try <a href="https://github.com/abdulsalam-bande/ml-research-to-pytorch/blob/main/epicache/main.ipynb" target="_blank" rel="noopener">my PyTorch reproduction</a>.</p>
+      </li>
+    </ul>
+  </section>
+
+  <section id="community" class="card-wide" aria-labelledby="community-title" tabindex="-1">
+    <h2 id="community-title">Community &amp; Activities</h2>
+
+    <section id="pytorch-activities" class="activities-section" aria-labelledby="activities-title">
+      <h3 id="activities-title">PyTorch Ambassador Community Activities</h3>
+
+      <div class="activity-legend" aria-label="Activity statuses">
+        <span class="status completed">Completed</span>
+        <span class="status scheduled">Scheduled</span>
+        <span class="status proposed">Proposed</span>
+        <span class="status ongoing">Ongoing</span>
+      </div>
+
+      <p class="activity-context">
+        I run PyTorch workshops and mentor students and developers in Nigeria.
+        Some workshops introduce basics like tensors. In others, participants use PyTorch to build an app.
+      </p>
+
+      <aside class="activity-context activity-program" aria-labelledby="student-program-title">
+        <div class="activity-program-heading">
+          <h4 id="student-program-title">PyTorch program for students</h4>
+          <span class="status">Planning phase</span>
+        </div>
+        <p>
+          I am working to overhaul my PyTorch ambassador initiative. I’m aiming to start the student program in early
+          2027. Students who pass an entrance exam will join a cohort for hands-on classes, either weekly or every
+          other week. The goal is to help them build their own PyTorch projects and work independently. I’m also
+          exploring ways to support students, including helping them get access to hardware.
+        </p>
+      </aside>
+
+      <div id="activity-loading" class="activity-loading">Loading activities…</div>
+      <div id="activity-error" class="activity-error" hidden></div>
+
+      <div id="activity-content" hidden>
+        <div class="activity-table-wrap">
+          <table class="activity-table" role="table" aria-labelledby="activities-title">
+            <thead role="rowgroup">
+            <tr role="row">
+              <th id="activity-column-title" scope="col" role="columnheader">Activity / Status</th>
+              <th id="activity-column-date" scope="col" role="columnheader">Date</th>
+              <th id="activity-column-location" scope="col" role="columnheader">Location / Format</th>
+              <th id="activity-column-impact" scope="col" role="columnheader">Participation &amp; Impact</th>
+            </tr>
+            </thead>
+            <tbody id="activities-body" role="rowgroup"></tbody>
+          </table>
+        </div>
+
+        <div id="activity-pagination" class="activity-pagination" aria-label="Activity pages"></div>
+        <p id="activities-last-updated" class="activity-muted"></p>
+      </div>
+    </section>
+  </section>
+</main>
+
+<div id="evidence-modal" class="evidence-modal" role="dialog" aria-modal="true" aria-labelledby="evidence-modal-title">
+  <div class="evidence-dialog">
+    <div class="evidence-dialog-header">
+      <h3 id="evidence-modal-title" class="evidence-dialog-title">Event photos</h3>
+      <button id="evidence-close" class="evidence-close" type="button" aria-label="Close photo gallery">&times;</button>
+    </div>
+
+    <div id="evidence-gallery" class="evidence-gallery">
+      <button id="evidence-prev" class="evidence-arrow prev" type="button" aria-label="Previous image">&#10094;</button>
+      <img id="evidence-image" alt="" hidden>
+      <div id="evidence-gallery-message" class="evidence-gallery-message" role="status" hidden></div>
+      <button id="evidence-next" class="evidence-arrow next" type="button" aria-label="Next image">&#10095;</button>
+    </div>
+
+    <div class="evidence-gallery-footer">
+      <div id="evidence-dots" class="evidence-dots" role="group" aria-label="Choose an image"></div>
+      <span id="evidence-counter"></span>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">BD</div>
+    <span>&copy; 2026 Abdulsalam Bande. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+  const siteNavToggle = document.getElementById("site-nav-toggle");
+  const siteHeader = siteNavToggle.parentElement;
+  const siteNav = document.getElementById("site-nav");
+
+  siteNavToggle.hidden = false;
+  siteNavToggle.addEventListener("click", () => {
+    const expanded = siteNavToggle.getAttribute("aria-expanded") === "true";
+    siteNavToggle.setAttribute("aria-expanded", String(!expanded));
+  });
+
+  siteNav.addEventListener("click", event => {
+    if (event.target.closest("a")) siteNavToggle.setAttribute("aria-expanded", "false");
+  });
+
+  siteHeader.addEventListener("keydown", event => {
+    if (event.key !== "Escape" || siteNavToggle.getAttribute("aria-expanded") !== "true") return;
+    event.preventDefault();
+    siteNavToggle.setAttribute("aria-expanded", "false");
+    siteNavToggle.focus();
+  });
+
+  document.addEventListener("click", event => {
+    if (!siteHeader.contains(event.target)) siteNavToggle.setAttribute("aria-expanded", "false");
+  });
+
+  function setupResearchTabs() {
+    const card = document.getElementById("research");
+    const tabList = card.querySelector(".research-tabs");
+    const tabs = [...tabList.querySelectorAll("[role='tab']")];
+    const panels = tabs.map(tab => document.getElementById(tab.getAttribute("aria-controls")));
+
+    function selectTab(index) {
+      tabs.forEach((tab, position) => {
+        const selected = position === index;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        panels[position].hidden = !selected;
+      });
+    }
+
+    function revealFragment(hash) {
+      const target = document.getElementById(hash.slice(1));
+      const index = panels.findIndex((panel, position) => panel.contains(target) || tabs[position] === target);
+      if (index !== -1) {
+        const wasHidden = panels[index].hidden;
+        selectTab(index);
+        return wasHidden ? target : null;
+      }
+      if (!hash || target === card) selectTab(0);
+      return null;
+    }
+
+    tabs.forEach((tab, index) => {
+      panels[index].setAttribute("role", "tabpanel");
+      panels[index].setAttribute("aria-labelledby", tab.id);
+      tab.addEventListener("click", () => {
+        if (tab.getAttribute("aria-selected") === "true") return;
+        selectTab(index);
+        history.pushState(null, "", `#${panels[index].id}`);
+      });
+    });
+
+    tabList.addEventListener("keydown", event => {
+      const index = tabs.indexOf(event.target);
+      if (index === -1) return;
+      let next;
+      switch (event.key) {
+        case "ArrowLeft": next = (index - 1 + tabs.length) % tabs.length; break;
+        case "ArrowRight": next = (index + 1) % tabs.length; break;
+        case "Home": next = 0; break;
+        case "End": next = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      tabs[next].focus({ preventScroll: true });
+      tabs[next].click();
+    });
+
+    // Reveal linked work before the browser follows its fragment.
+    document.addEventListener("click", event => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest("a[href^='#']");
+      if (link) revealFragment(link.hash);
+    });
+
+    window.addEventListener("hashchange", () => revealFragment(location.hash)?.scrollIntoView());
+
+    selectTab(0);
+    tabList.hidden = false;
+    revealFragment(location.hash)?.scrollIntoView();
+  }
+
+  setupResearchTabs();
+
+  const ACTIVITY_DATA_URL = "pytorch_community_impact_data_with_photos.json";
+
+  const EVENT_IMAGE_EXTENSIONS = ["jpg", "jpeg", "png", "webp", "gif", "avif"];
+  const MAX_EVENT_IMAGES_TO_CHECK = 100;
+  const eventImageFolderCache = new Map();
+
+  function activityEscapeHtml(value = "") {
+    return String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("'", "&#039;");
+  }
+
+  function activityFormatDate(value) {
+    if (!value) return "—";
+
+    const date = new Date(`${value}T00:00:00`);
+    if (Number.isNaN(date.getTime())) return value;
+
+    return new Intl.DateTimeFormat("en", {
+      year: "numeric",
+      month: "short",
+      day: "numeric"
+    }).format(date);
+  }
+
+  function activityEvidenceLinks(links = {}) {
+    return Object.entries(links)
+      .filter(([, url]) => Boolean(url))
+      .map(([label, url]) => {
+        const readable = label.replaceAll("_", " ");
+        return `<a href="${activityEscapeHtml(url)}" target="_blank" rel="noopener">${activityEscapeHtml(readable)}</a>`;
+      })
+      .join("");
+  }
+
+  function imageExists(src) {
+    return new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(true);
+      image.onerror = () => resolve(false);
+      image.src = `${src}?v=${Date.now()}`;
+    });
+  }
+
+  async function findEventImageForNumber(folder, number) {
+    for (const extension of EVENT_IMAGE_EXTENSIONS) {
+      const fileName = `${number}.${extension}`;
+      const url = `${folder}/${fileName}`;
+
+      if (await imageExists(url)) {
+        return { name: fileName, url };
+      }
+    }
+
+    return null;
+  }
+
+  async function getNumberedEventImages(folder) {
+    if (!folder) return [];
+
+    const cleanFolder = String(folder).replace(/\/+$/, "");
+
+    if (eventImageFolderCache.has(cleanFolder)) {
+      return eventImageFolderCache.get(cleanFolder);
+    }
+
+    const checks = [];
+
+    for (let i = 1; i <= MAX_EVENT_IMAGES_TO_CHECK; i++) {
+      checks.push(findEventImageForNumber(cleanFolder, i));
+    }
+
+    const results = await Promise.all(checks);
+    const images = results.filter(Boolean);
+
+    eventImageFolderCache.set(cleanFolder, images);
+    return images;
+  }
+
+  async function loadActivities() {
+    const loading = document.getElementById("activity-loading");
+    const error = document.getElementById("activity-error");
+    const content = document.getElementById("activity-content");
+    const body = document.getElementById("activities-body");
+    const pagination = document.getElementById("activity-pagination");
+    const lastUpdated = document.getElementById("activities-last-updated");
+
+    if (!loading || !error || !content || !body || !pagination) return;
+
+    try {
+      const response = await fetch(ACTIVITY_DATA_URL, { cache: "no-store" });
+
+      if (!response.ok) {
+        throw new Error(`Could not load ${ACTIVITY_DATA_URL}.`);
+      }
+
+      const data = await response.json();
+      const events = data.events || [];
+const order = {
+  ongoing: 0,
+  scheduled: 1,
+  proposed: 2,
+  completed: 3
+};
+
+const sorted = [...events].sort((a, b) => {
+  const statusA = order[a.status] ?? 99;
+  const statusB = order[b.status] ?? 99;
+
+  if (statusA !== statusB) {
+    return statusA - statusB;
+  }
+
+  const dateA = String(a.date || "");
+  const dateB = String(b.date || "");
+
+  // Ongoing and proposed activities are ordered earliest first.
+  if (a.status === "ongoing" || a.status === "proposed") {
+    return dateA.localeCompare(dateB);
+  }
+
+  return dateB.localeCompare(dateA);
+});
+
+      const pageSize = 4;
+      let currentPage = 1;
+
+      function renderPage() {
+        if (!sorted.length) {
+          body.innerHTML =
+            '<tr role="row"><td role="cell" colspan="4" class="activity-muted">No activities listed yet.</td></tr>';
+          pagination.innerHTML = "";
+          return;
+        }
+
+        const totalPages = Math.ceil(sorted.length / pageSize);
+
+        if (currentPage > totalPages) currentPage = totalPages;
+        if (currentPage < 1) currentPage = 1;
+
+        const start = (currentPage - 1) * pageSize;
+        const pageEvents = sorted.slice(start, start + pageSize);
+
+        body.innerHTML = pageEvents.map(event => {
+          const country = String(event.location ?? "").split(",").pop().trim();
+          const location = [country, event.format]
+            .filter(Boolean)
+            .map(activityEscapeHtml)
+            .join("<br>");
+
+          const host = event.host_organization
+            ? `<div class="activity-muted">${activityEscapeHtml(event.host_organization)}</div>`
+            : "";
+
+          const links = activityEvidenceLinks(event.links || {});
+          const participationImpact =
+            event.participation_impact ||
+            event.impact_summary ||
+            "—";
+
+          return `
+            <tr role="row">
+              <td headers="activity-column-title" role="cell">
+                <span class="activity-title">${activityEscapeHtml(event.title || "Untitled activity")}</span>
+                <div style="margin-top:.35rem;">
+                  <span class="status ${activityEscapeHtml(event.status || "")}">${activityEscapeHtml(event.status || "unknown")}</span>
+                </div>
+                ${host}
+              </td>
+              <td headers="activity-column-date" role="cell">
+                <span class="activity-table-label" aria-hidden="true">Date</span>
+                ${activityEscapeHtml(activityFormatDate(event.date))}
+              </td>
+              <td headers="activity-column-location" role="cell">
+                <span class="activity-table-label" aria-hidden="true">Location / Format</span>
+                ${location || "—"}
+              </td>
+              <td headers="activity-column-impact" role="cell" class="participation-impact-cell">
+                <span class="activity-table-label" aria-hidden="true">Participation &amp; Impact</span>
+                <div>${activityEscapeHtml(participationImpact)}</div>
+
+                ${event.flyer_url || (event.status === "completed" && event.photos_dir) ? `
+                  <button
+                    type="button"
+                    class="evidence-button"
+                    data-title="${activityEscapeHtml(event.title || "Event photos")}"
+                    data-photos-dir="${activityEscapeHtml(event.photos_dir || "")}"
+                    data-flyer-url="${activityEscapeHtml(event.flyer_url || "")}"
+                  >
+                    ${event.flyer_url ? "Flyer" : "Photos"}
+                  </button>
+                ` : ""}
+
+                ${links ? `<div style="margin-top:.5rem;">${links}</div>` : ""}
+              </td>
+            </tr>
+          `;
+        }).join("");
+
+        const pageButtons = Array.from({ length: totalPages }, (_, index) => {
+          const pageNumber = index + 1;
+          return `
+            <button
+              type="button"
+              class="${pageNumber === currentPage ? "active" : ""}"
+              data-page="${pageNumber}"
+              aria-label="Go to page ${pageNumber}"
+              aria-current="${pageNumber === currentPage ? "page" : "false"}"
+            >${pageNumber}</button>
+          `;
+        }).join("");
+
+        pagination.innerHTML = `
+          <button type="button" data-action="previous" ${currentPage === 1 ? "disabled" : ""}>Previous</button>
+          ${pageButtons}
+          <button type="button" data-action="next" ${currentPage === totalPages ? "disabled" : ""}>Next</button>
+          <span class="activity-page-info">Page ${currentPage} of ${totalPages}</span>
+        `;
+      }
+
+      pagination.addEventListener("click", event => {
+        const button = event.target.closest("button");
+        if (!button || button.disabled) return;
+        const previousPage = currentPage;
+
+        if (button.dataset.action === "previous") {
+          currentPage -= 1;
+        } else if (button.dataset.action === "next") {
+          currentPage += 1;
+        } else if (button.dataset.page) {
+          currentPage = Number(button.dataset.page);
+        }
+
+        if (currentPage === previousPage) return;
+        renderPage();
+
+        if (matchMedia("(max-width: 900px), (max-width: 1100px) and (pointer: coarse)").matches) {
+          const firstActivity = body.querySelector("tr");
+          firstActivity.tabIndex = -1;
+          firstActivity.focus({ preventScroll: true });
+          firstActivity.scrollIntoView({ block: "start" });
+        }
+      });
+
+      renderPage();
+
+      if (lastUpdated && data.page?.last_updated) {
+        lastUpdated.textContent = `Last updated: ${activityFormatDate(data.page.last_updated)}`;
+      }
+
+      loading.hidden = true;
+      content.hidden = false;
+    } catch (err) {
+      loading.hidden = true;
+      error.hidden = false;
+      error.textContent = "The activity list couldn’t load. Try refreshing the page.";
+      console.error(err);
+    }
+  }
+
+  const evidenceModal = document.getElementById("evidence-modal");
+  const evidenceTitle = document.getElementById("evidence-modal-title");
+  const evidenceImage = document.getElementById("evidence-image");
+  const evidenceMessage = document.getElementById("evidence-gallery-message");
+  const evidencePrev = document.getElementById("evidence-prev");
+  const evidenceNext = document.getElementById("evidence-next");
+  const evidenceClose = document.getElementById("evidence-close");
+  const evidenceDots = document.getElementById("evidence-dots");
+  const evidenceCounter = document.getElementById("evidence-counter");
+  const evidenceGallery = document.getElementById("evidence-gallery");
+
+  let evidenceFiles = [];
+  let evidenceIndex = 0;
+  let evidenceRequest = null;
+  let evidenceTrigger = null;
+
+  function bindPhotoSwipe(gallery, changePhoto) {
+    let start = null;
+
+    gallery.addEventListener("touchstart", event => {
+      start = event.touches.length === 1 && !event.target.closest("button")
+        ? event.changedTouches[0]
+        : null;
+    }, { passive: true });
+
+    gallery.addEventListener("touchend", event => {
+      if (!start) return;
+      const touch = event.changedTouches[0];
+      const distanceX = touch.clientX - start.clientX;
+      const distanceY = touch.clientY - start.clientY;
+      start = null;
+      if (Math.abs(distanceX) >= 45 && Math.abs(distanceX) > Math.abs(distanceY)) {
+        changePhoto(distanceX > 0 ? -1 : 1);
+      }
+    }, { passive: true });
+
+    gallery.addEventListener("touchcancel", () => { start = null; });
+  }
+
+  function setEvidenceMessage(message) {
+    evidenceImage.hidden = true;
+    evidenceMessage.hidden = false;
+    evidenceMessage.textContent = message;
+    evidencePrev.hidden = true;
+    evidenceNext.hidden = true;
+    evidenceDots.innerHTML = "";
+    evidenceCounter.textContent = "";
+  }
+
+  async function openEvidenceGallery(button) {
+    const { title, photosDir: folder, flyerUrl } = button.dataset;
+    evidenceTrigger = button;
+    evidenceTitle.textContent = title || "Event photos";
+    evidenceModal.classList.add("open");
+    document.body.classList.add("modal-open");
+
+    setEvidenceMessage(flyerUrl ? "Loading flyer…" : "Loading photos…");
+    evidenceClose.focus({ preventScroll: true });
+
+    const request = flyerUrl
+      ? Promise.resolve([{ name: "Flyer", url: flyerUrl }])
+      : getNumberedEventImages(folder);
+    evidenceRequest = request;
+    const files = await request;
+    if (evidenceRequest !== request) return;
+
+    evidenceFiles = files;
+    if (!evidenceFiles.length) {
+      setEvidenceMessage("No photos are available for this event.");
+      return;
+    }
+
+    evidenceIndex = 0;
+    evidenceDots.innerHTML = evidenceFiles.map((_, index) => `
+      <button
+        type="button"
+        class="evidence-dot"
+        data-index="${index}"
+        aria-label="Show image ${index + 1}"
+      ></button>
+    `).join("");
+    renderEvidenceImage();
+  }
+
+  function renderEvidenceImage() {
+    if (!evidenceFiles.length) {
+      setEvidenceMessage("No photos are available for this event.");
+      return;
+    }
+
+    const currentFile = evidenceFiles[evidenceIndex];
+
+    evidenceMessage.hidden = true;
+    evidenceImage.hidden = false;
+
+    evidenceImage.onload = () => {
+      evidenceImage.hidden = false;
+      evidenceMessage.hidden = true;
+    };
+
+    evidenceImage.onerror = () => {
+      setEvidenceMessage("This image couldn’t load.");
+    };
+
+    evidenceImage.src = currentFile.url;
+    evidenceImage.alt = currentFile.name === "Flyer"
+      ? `Flyer for ${evidenceTitle.textContent}`
+      : `Photo ${evidenceIndex + 1} from ${evidenceTitle.textContent}`;
+
+    const multiple = evidenceFiles.length > 1;
+    evidencePrev.hidden = !multiple;
+    evidenceNext.hidden = !multiple;
+
+    evidenceDots.querySelectorAll("button").forEach((dot, index) => {
+      const active = index === evidenceIndex;
+      dot.classList.toggle("active", active);
+      dot.setAttribute("aria-current", String(active));
+    });
+
+    evidenceCounter.textContent = `${evidenceIndex + 1} / ${evidenceFiles.length}`;
+  }
+
+  function changeEvidenceImage(step) {
+    if (!evidenceFiles.length) return;
+    evidenceIndex = (evidenceIndex + step + evidenceFiles.length) % evidenceFiles.length;
+    renderEvidenceImage();
+  }
+
+  function closeEvidenceGallery() {
+    evidenceRequest = null;
+    evidenceModal.classList.remove("open");
+    document.body.classList.remove("modal-open");
+    evidenceImage.onload = null;
+    evidenceImage.onerror = null;
+    evidenceImage.removeAttribute("src");
+    evidenceImage.hidden = true;
+    evidenceFiles = [];
+    evidenceDots.innerHTML = "";
+    evidenceCounter.textContent = "";
+    evidenceTrigger?.focus({ preventScroll: true });
+    evidenceTrigger = null;
+  }
+
+  document.addEventListener("click", event => {
+    const button = event.target.closest(".evidence-button");
+    if (button) openEvidenceGallery(button);
+  });
+
+  evidencePrev.addEventListener("click", () => changeEvidenceImage(-1));
+  evidenceNext.addEventListener("click", () => changeEvidenceImage(1));
+  evidenceClose.addEventListener("click", closeEvidenceGallery);
+
+  evidenceDots.addEventListener("click", event => {
+    const dot = event.target.closest(".evidence-dot");
+    if (!dot) return;
+    evidenceIndex = Number(dot.dataset.index);
+    renderEvidenceImage();
+  });
+
+  evidenceModal.addEventListener("click", event => {
+    if (event.target === evidenceModal) closeEvidenceGallery();
+  });
+
+  document.addEventListener("keydown", event => {
+    if (!evidenceModal.classList.contains("open")) return;
+    if (event.key === "Escape") {
+      event.preventDefault();
+      closeEvidenceGallery();
+    } else if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+      event.preventDefault();
+      changeEvidenceImage(event.key === "ArrowLeft" ? -1 : 1);
+    } else if (event.key === "Tab") {
+      const buttons = evidenceModal.querySelectorAll("button:not([hidden])");
+      const first = buttons[0];
+      const last = buttons[buttons.length - 1];
+      const focused = document.activeElement;
+      if (!evidenceModal.contains(focused) || focused === (event.shiftKey ? first : last)) {
+        event.preventDefault();
+        (event.shiftKey ? last : first).focus();
+      }
+    }
+  });
+
+  bindPhotoSwipe(evidenceGallery, changeEvidenceImage);
+
+  loadActivities();
+
+  /*
+    Conference gallery below is intentionally kept separate.
+    It uses the old behavior:
+    - first tries folder/images.txt
+    - then tries numbered jpg/jpeg/png/webp files
+  */
+  function buildGallery(entry) {
+    const galleryEl = entry.querySelector(".slideshow-container");
+    const dotsEl = entry.querySelector(".dots");
+
+    if (!galleryEl) return;
+
+    const folder = galleryEl.dataset.folder;
+    const altPrefix = entry.querySelector(".conf-title").textContent;
+
+    let slideIndex = 1;
+    let slideCount = 0;
+    let autoTimer = null;
+    let initialized = false;
+
+    entry.addEventListener("toggle", syncGallery);
+    syncGallery();
+
+    function syncGallery() {
+      if (!entry.open) {
+        stopAuto();
+      } else if (!initialized) {
+        initialized = true;
+        init();
+      } else {
+        startAuto();
+      }
+    }
+
+    async function init() {
+      let files = await tryReadManifest(`${folder}/images.txt`);
+
+      if (!files.length) {
+        const probes = [];
+        for (let i = 1; i <= 50; i++) {
+          probes.push(`${i}.jpg`, `${i}.jpeg`, `${i}.png`, `${i}.webp`);
+        }
+
+        files = await probeExisting(folder, probes);
+      }
+
+      if (!files.length) {
+        galleryEl.innerHTML = '<p style="text-align:center;color:#555;margin:.5rem 0;">No photos available.</p>';
+        return;
+      }
+
+      galleryEl.innerHTML = "";
+      if (dotsEl) dotsEl.innerHTML = "";
+
+      files.forEach((name, i) => {
+        const slide = document.createElement("div");
+        slide.className = "mySlides fade";
+
+        const img = document.createElement("img");
+        img.loading = i === 0 ? "eager" : "lazy";
+        img.decoding = "async";
+        img.src = name.includes("/") ? name : `${folder}/${name}`;
+        img.alt = `Photo ${i + 1} from ${altPrefix}`;
+
+        slide.appendChild(img);
+        galleryEl.appendChild(slide);
+
+        if (dotsEl && files.length > 1) {
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "dot";
+          dot.setAttribute("aria-label", `Show photo ${i + 1}`);
+          dot.addEventListener("click", () => currentSlide(i + 1));
+          dotsEl.appendChild(dot);
+        }
+      });
+
+      if (files.length > 1) {
+        const prev = document.createElement("button");
+        prev.type = "button";
+        prev.className = "prev";
+        prev.setAttribute("aria-label", "Previous photo");
+        prev.textContent = "\u276E";
+        prev.addEventListener("click", () => plusSlides(-1));
+
+        const next = document.createElement("button");
+        next.type = "button";
+        next.className = "next";
+        next.setAttribute("aria-label", "Next photo");
+        next.textContent = "\u276F";
+        next.addEventListener("click", () => plusSlides(1));
+
+        galleryEl.appendChild(prev);
+        galleryEl.appendChild(next);
+        bindPhotoSwipe(galleryEl, plusSlides);
+      }
+
+      slideCount = files.length;
+      showSlides(slideIndex);
+      startAuto();
+    }
+
+    async function tryReadManifest(url) {
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return [];
+
+        const txt = await res.text();
+
+        return txt
+          .split(/\r?\n/)
+          .map(s => s.trim())
+          .filter(s => s && !s.startsWith('#') && /\.(jpe?g|png|webp)$/i.test(s));
+      } catch(e) {
+        return [];
+      }
+    }
+
+    async function probeExisting(folder, names) {
+      const checks = names.map(n => new Promise(resolve => {
+        const img = new Image();
+        img.onload = () => resolve(n);
+        img.onerror = () => resolve(null);
+        img.src = `${folder}/${n}?v=${Date.now()}`;
+      }));
+
+      const results = await Promise.all(checks);
+      return results.filter(Boolean);
+    }
+
+    function plusSlides(n) {
+      stopAuto();
+      showSlides(slideIndex += n);
+      startAuto();
+    }
+
+    function currentSlide(n) {
+      stopAuto();
+      showSlides(slideIndex = n);
+      startAuto();
+    }
+
+    function showSlides(n) {
+      const slides = galleryEl ? galleryEl.getElementsByClassName("mySlides") : [];
+      const dots = dotsEl ? dotsEl.getElementsByClassName("dot") : [];
+
+      if (!slides.length) return;
+
+      if (n > slides.length) slideIndex = 1;
+      if (n < 1) slideIndex = slides.length;
+
+      for (let i = 0; i < slides.length; i++) slides[i].style.display = "none";
+      for (let i = 0; i < dots.length; i++) {
+        const active = i === slideIndex - 1;
+        dots[i].classList.toggle("active", active);
+        dots[i].setAttribute("aria-current", String(active));
+      }
+
+      slides[slideIndex - 1].style.display = "block";
+    }
+
+    function startAuto() {
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      if (entry.open && slideCount > 1 && autoTimer === null) {
+        autoTimer = setInterval(() => plusSlides(1), 4500);
+      }
+    }
+
+    function stopAuto() {
+      if (autoTimer !== null) {
+        clearInterval(autoTimer);
+        autoTimer = null;
+      }
+    }
+  }
+
+  document.querySelectorAll("#conferences .conf-entry").forEach(buildGallery);
+</script>
+</body>
+</html>
